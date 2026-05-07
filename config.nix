@@ -360,6 +360,15 @@ in
       type = 'executable',
       command = '${pkgs.netcoredbg}/bin/netcoredbg',
       args = { '--interpreter=vscode' },
+      enrich_config = function(config, on_config)
+        local updated_config = vim.deepcopy(config)
+
+        if updated_config.program then
+          updated_config.cwd = vim.fn.fnamemodify(updated_config.program, ':h')
+        end
+
+        on_config(updated_config)
+      end,
     }
 
     local dbg_cache = {}
