@@ -438,7 +438,7 @@ in
             end
 
             if #all_dlls == 0 then
-              local input = vim.fn.input('DLL not found. Provide the path to DLL: ', solution_dir or current_dir)
+              local input = vim.fn.input('DLL not found. Provide the path to DLL: ', current_dir)
               coroutine.resume(co, input)
             else
               local format_item = function(item)
