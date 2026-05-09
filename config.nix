@@ -374,7 +374,24 @@ in
     local dbg_cache = {}
     local args_cache = {}
 
-    dap.configurations.cs = {
+    local get_args = function()
+      return coroutine.create(function(co)
+        local current_file = vim.fn.expand('%:p')
+        local default_args = args_cache[current_file] or ""
+
+        vim.ui.input({ prompt = 'CLI arguments: ', default = default_args }, function(input)
+          if input then
+            args_cache[current_file] = input
+            coroutine.resume(co, vim.split(input, "%s+", { trimempty = true }))
+          else
+            coroutine.resume(co, dap.ABORT)
+          end
+        end)
+      end)
+    end
+
+
+    local dotnet_configuration = {
       {
         type = 'coreclr',
         name = 'launch - netcoredbg',
@@ -396,7 +413,7 @@ in
 
             local cached_dll_found = false
 
-            local projects = vim.fs.find(project_match, { path = current_dir or current_dir, stop = solution_dir, type = 'file', upward = true, limit = math.huge })
+            local projects = vim.fs.find(project_match, { path = current_dir, stop = solution_dir, type = 'file', upward = true, limit = math.huge })
 
             for _, project in ipairs(projects) do
               local project_name = vim.fn.fnamemodify(project, ':t:r')
@@ -442,8 +459,13 @@ in
             end
           end)
         end,
+        args = get_args,
       }
     }
+
+    dap.configurations.cs = dotnet_configuration
+    dap.configurations.vb = dotnet_configuration
+    dap.configurations.fsharp = dotnet_configuration
 
     dap.adapters.gdb = {
       type = 'executable',
@@ -471,21 +493,7 @@ in
             end)
           end)
         end,
-        args = function()
-          return coroutine.create(function(co)
-            local current_file = vim.fn.expand('%:p')
-            local default_args = args_cache[current_file] or ""
-
-            vim.ui.input({ prompt = 'CLI arguments: ', default = default_args }, function(input)
-              if input then
-                args_cache[current_file] = input
-                coroutine.resume(co, vim.split(input, "%s+", { trimempty = true }))
-              else
-                coroutine.resume(co, dap.ABORT)
-              end
-            end)
-          end)
-        end,
+        args = get_args,
       }
     }
 
