@@ -20,7 +20,7 @@ dap.adapters.coreclr = {
 local dbg_cache = {}
 local args_cache = {}
 
-function split_args(input)
+local function split_args(input)
   local args = {}
 
   local current_arg = nil
@@ -76,7 +76,7 @@ function split_args(input)
   return args
 end
 
-function get_args()
+local function get_args()
   return coroutine.create(function(dap_co)
     local current_file = vim.fn.expand('%:p')
     local current_input = args_cache[current_file] or ''
