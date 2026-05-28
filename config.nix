@@ -114,13 +114,25 @@ in
     }
     {
       mode = "n";
-      key = "<leader>db";
+      key = "<leader>dd";
       action = "<cmd>lua require('dap').toggle_breakpoint()<CR>";
       options.desc = "Toggle Breakpoint";
     }
     {
       mode = "n";
       key = "<leader>dc";
+      action = "<cmd>lua require('dap').set_breakpoint(vim.fn.input('Breakpoint condition: '))<CR>";
+      options.desc = "Set Conditional Breakpoint";
+    }
+    {
+      mode = "n";
+      key = "<leader>dl";
+      action = "<cmd>lua require('dap').set_breakpoint(nil, nil, vim.fn.input('Log point message: '))<CR>";
+      options.desc = "Set Log Point Breakpoint";
+    }
+    {
+      mode = "n";
+      key = "<leader>dr";
       action = "<cmd>lua require('dap').continue()<CR>";
       options.desc = "Start/Continue Debugging";
     }
@@ -184,6 +196,18 @@ in
       action = "<cmd>lua require('copilot.suggestion').teardown()<CR>";
       options.desc = "Disable Copilot Suggestions";
     }
+    {
+      mode = "n";
+      key = "<leader>fe";
+      action = "<cmd>lua vim.g.disable_autoformat = false<CR>";
+      options.desc = "Enable Autoformat on Save";
+    }
+    {
+      mode = "n";
+      key = "<leader>fd";
+      action = "<cmd>lua vim.g.disable_autoformat = true<CR>";
+      options.desc = "Disable Autoformat on Save";
+    }
   ];
 
   plugins = {
@@ -216,8 +240,18 @@ in
     conform-nvim = {
       enable = true;
       settings.format_on_save = {
-        timeout_ms = 500;
-        lsp_fallback = true;
+        __raw = ''
+          function(bufnr)
+            if vim.g.disable_autoformat then
+              return
+            end
+
+            return {
+              timeout_ms = 500;
+              lsp_fallback = true;
+            }
+          end
+        '';
       };
     };
 
