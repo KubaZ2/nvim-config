@@ -36,6 +36,7 @@ in
 
   extraPackages = [
     pkgs.fswatch
+    pkgs.delve
   ];
 
   extraPlugins = [
@@ -263,6 +264,7 @@ in
         pyright.enable = true;
         ruff.enable = true;
         asm_lsp.enable = true;
+        gopls.enable = true;
       };
       keymaps.lspBuf = {
         "gd" = "definition";
@@ -326,6 +328,10 @@ in
       enable = true;
     };
 
+    dap-go = {
+      enable = true;
+    };
+
     dap-ui = {
       enable = true;
     };
@@ -347,6 +353,7 @@ in
       };
       adapters = {
         python.enable = true;
+        go.enable = true;
         ctest = {
           enable = true;
           package = pkgs.vimPlugins.neotest-ctest.overrideAttrs (old: {
