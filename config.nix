@@ -381,6 +381,9 @@ in
             accept = "<C-l>";
           };
         };
+        filetypes = {
+          __raw = "{ ['*'] = true }";
+        };
         # nes = {
         #   enabled = true;
         #   keymap = {
