@@ -1,5 +1,22 @@
 require('roslyn_filewatch').setup()
 
+local esp32_indicators = vim.fs.find({ 'sdkconfig', 'sdkconfig.defaults' }, {
+  path = vim.fn.getcwd(),
+  upward = true,
+  type = 'file',
+  limit = 1,
+})
+
+local is_esp32 = #esp32_indicators > 0
+
+if is_esp32 then
+  require('esp32').setup();
+
+  vim.lsp.config('clangd', require('esp32').lsp_config())
+end
+
+vim.lsp.enable('clangd')
+
 local dap = require('dap')
 
 dap.adapters.coreclr = {

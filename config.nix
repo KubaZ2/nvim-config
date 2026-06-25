@@ -30,6 +30,16 @@ let
           cp ${roslyn-filewatch-rust}/lib/libroslyn_filewatch_rs${ext} $out/lua/roslyn_filewatch_rs${ext}
         '';
   };
+
+  esp32 = pkgs.vimUtils.buildVimPlugin {
+    name = "esp32";
+    src = pkgs.fetchFromGitHub {
+      owner = "Aietes";
+      repo = "esp32.nvim";
+      rev = "112b4b052b7d3ccd361a53e683808435a4ecaf5a";
+      hash = "sha256-2A236Nrx8BTvUnvqaaiZdXV17pxmTFhGKQ+adEJghik=";
+    };
+  };
 in
 {
   colorscheme = "sonokai";
@@ -52,6 +62,7 @@ in
       doCheck = false;
     })
     roslyn-filewatch
+    esp32
   ];
 
   globals.mapleader = " ";
@@ -212,6 +223,7 @@ in
   ];
 
   plugins = {
+    snacks.enable = true;
     roslyn = {
       enable = true;
       package = pkgs.vimPlugins.roslyn-nvim.overrideAttrs (old: {
@@ -259,7 +271,7 @@ in
     lsp = {
       enable = true;
       servers = {
-        clangd.enable = true;
+        # clangd is enabled by lua
         nixd.enable = true;
         pyright.enable = true;
         ruff.enable = true;
