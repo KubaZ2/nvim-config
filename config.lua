@@ -158,14 +158,25 @@ local dotnet_configuration = {
 
         if cached_dll_found then
           table.insert(all_dlls, 1, cached_dll)
-        elseif cached_dll then
-          table.insert(all_dlls, 1, '[Cached DLL not found]')
+        elseif cached_dll and vim.fn.filereadable(cached_dll) == 1 then
+          table.insert(all_dlls, 1, cached_dll)
+          cached_dll_found = true
         end
 
         if #all_dlls == 0 then
-          local input = vim.fn.input('DLL not found. Provide the path to DLL: ', current_dir)
-          coroutine.resume(co, input)
+          vim.ui.input({ prompt = 'DLL not found. Provide the path to DLL: ', default = current_dir, completion = 'file' }, function(input)
+            if input then
+              dbg_cache[current_file] = input
+              coroutine.resume(co, input)
+            else
+              coroutine.resume(co, dap.ABORT)
+            end
+          end)
         else
+          if cached_dll and not cached_dll_found then
+            table.insert(all_dlls, 1, '[Cached DLL not found: ' .. cached_dll .. ']')
+          end
+
           local format_item = function(item)
             if item == cached_dll then
               return ' ' .. item
