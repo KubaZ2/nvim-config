@@ -37,3 +37,4 @@ jobs:
           artifacts: nvim.AppImage
           tag: "rev-${{ github.run_number }}"
           name: "Revision ${{ github.run_number }}"
+          makeLatest: true
