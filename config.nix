@@ -85,6 +85,11 @@ in
       pattern = "asm";
       command = "setlocal tabstop=8 shiftwidth=8 noexpandtab";
     }
+    {
+      event = "FileType";
+      pattern = [ "c" "cpp" "h" "hpp" "objc" "objcpp" "cuda" ];
+      command = "let b:sleuth_automatic = 0 | setlocal tabstop=2 shiftwidth=2 expandtab";
+    }
   ];
 
   opts = {
@@ -224,6 +229,7 @@ in
 
   plugins = {
     snacks.enable = true;
+
     roslyn = {
       enable = true;
       package = pkgs.vimPlugins.roslyn-nvim.overrideAttrs (old: {

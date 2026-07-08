@@ -10,9 +10,131 @@ local esp32_indicators = vim.fs.find({ 'sdkconfig', 'sdkconfig.defaults' }, {
 local is_esp32 = #esp32_indicators > 0
 
 if is_esp32 then
-  require('esp32').setup();
+  function esp32()
+    return require('esp32')
+  end
 
-  vim.lsp.config('clangd', require('esp32').lsp_config())
+  esp32().setup();
+
+  vim.lsp.config('clangd', esp32().lsp_config())
+
+  function command(cmd)
+    esp32().command(cmd)
+  end
+
+  local esp32_keymap = {
+    {
+      key = '<leader>ep',
+      action = function()
+        local ports = esp32().list_ports()
+        vim.ui.select(
+          ports,
+          {
+            prompt = 'Select port:',
+            format_item = function(item)
+              return item.port
+            end,
+          },
+          function(choice)
+            if choice then
+              esp32().state.last_port = choice.port
+            end
+          end
+        )
+      end,
+      mode = 'n',
+      options = { desc = 'Select port' },
+    },
+    {
+      key = '<leader>et',
+      action = function()
+        local list_cmd = esp32().make_idf_command('--list-targets')
+
+        local obj = vim.system(vim.split(list_cmd, ' '), { text = true }, function(obj)
+          if obj.code ~= 0 then
+            vim.notify('Failed to list targets: ' .. obj.stderr, vim.log.levels.ERROR)
+            return
+          end
+
+          local targets = vim.split(obj.stdout, '\n', { trimempty = true })
+
+          vim.ui.select(
+            targets,
+            {
+              prompt = 'Select target:',
+            },
+            function(choice)
+              if choice then
+                command('set-target ' .. choice)
+              end
+            end
+          )
+        end)
+      end,
+      mode = 'n',
+      options = { desc = 'Select target' },
+    },
+    {
+      key = '<leader>eb',
+      action = function()
+        esp32().build()
+      end,
+      mode = 'n',
+      options = { desc = 'Build' },
+    },
+    {
+      key = '<leader>ef',
+      action = function()
+        command('flash')
+      end,
+      mode = 'n',
+      options = { desc = 'Flash' },
+    },
+    {
+      key = '<leader>er',
+      action = function()
+        command('monitor')
+      end,
+      mode = 'n',
+      options = { desc = 'Monitor' },
+    },
+    {
+      key = '<leader>em',
+      action = function()
+        command('menuconfig')
+      end,
+      mode = 'n',
+      options = { desc = 'Menuconfig' },
+    },
+    {
+      key = '<leader>ec',
+      action = function()
+        command('clean')
+      end,
+      mode = 'n',
+      options = { desc = 'Clean' },
+    },
+    {
+      key = '<leader>eg',
+      action = function()
+        esp32().reconfigure()
+      end,
+      mode = 'n',
+      options = { desc = 'Reconfigure' },
+    },
+    {
+      key = '<leader>ei',
+      action = function()
+        esp32().info()
+      end,
+      mode = 'n',
+      options = { desc = 'Info' },
+    },
+  }
+
+  for _, mapping in ipairs(esp32_keymap) do
+    vim.keymap.set(mapping.mode, mapping.key, mapping.action, mapping.options)
+  end
 end
 
 vim.lsp.enable('clangd')
