@@ -225,9 +225,74 @@ in
       action = "<cmd>lua vim.g.disable_autoformat = true<CR>";
       options.desc = "Disable Autoformat on Save";
     }
+    {
+      mode = ["n" "v"];
+      key = "<leader>ra";
+      action = "<cmd>lua vim.lsp.buf.code_action()<CR>";
+      options.desc = "Code Action";
+    }
   ];
 
   plugins = {
+    # avante = {
+    #   enable = true;
+    #   settings = {
+    #     provider = "ollama";
+    #     providers = {
+    #       ollama = {
+    #         endpoint = "http://127.0.0.1:11434";
+    #         model = "devstral-small-2:24b-instruct-2512-q4_K_M";
+    #       };
+    #     };
+    #   };
+    # };
+
+    codecompanion = {
+      enable = true;
+      settings = {
+        interactions = {
+          chat = {
+            adapter = "ollama";
+          };
+        };
+        adapters = {
+          http = {
+            ollama = {
+              __raw = ''
+                function()
+                  return require('codecompanion.adapters').extend('ollama', {
+                    env = {
+                      url = "http://127.0.0.1:11434",
+                    },
+                    schema = {
+                      model = {
+                        default = "devstral-small-2:24b-instruct-2512-q4_K_M",
+                      },
+                      num_ctx = {
+                        default = 48000,
+                      },
+                    },
+                  })
+                end
+              '';
+            };
+          };
+        };
+        # mcp = {
+        #   servers = {
+        #     agent-mcp = {
+        #       cmd = [
+        #         "/nix/store/k6brwx3cs63lvrwd6ni0hypc9jcgapbk-dotnet-sdk-wrapped-10.0.301/bin/dotnet"
+        #         "/home/kuba/repos/agent-mcp/AgentMcp/bin/Debug/net10.0/AgentMcp.dll"
+        #         "--contentRoot"
+        #         "/home/kuba/repos/agent-mcp/AgentMcp/bin/Debug/net10.0"
+        #       ];
+        #     };
+        #   };
+        # };
+      };
+    };
+
     snacks.enable = true;
 
     roslyn = {
@@ -289,7 +354,7 @@ in
         "gD" = "references";
         "K" = "hover";
         "<leader>rn" = "rename";
-        "<leader>ra" = "code_action";
+        # "<leader>ra" = "code_action";
       };
       inlayHints = true;
     };
