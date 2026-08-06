@@ -4,8 +4,8 @@ let
   roslyn-filewatch-src = pkgs.fetchFromGitHub {
     owner = "khoido2003";
     repo = "roslyn-filewatch.nvim";
-    rev = "4db2f1202cbf691d3c43797459eccd85cbe16342";
-    hash = "sha256-nDe5KwxzTEyZq5yMTER2JXpzZB+1NdbV4smZ6vyo4Ec=";
+    rev = "e028a3b00f9898f718f963896413bcf54f711d1b";
+    hash = "sha256-ayNOsSKipk452UAwutsNHh5APuco9lzrvHbiNg4t8cQ=";
   };
 
   roslyn-filewatch-rust = pkgs.rustPlatform.buildRustPackage {
@@ -36,8 +36,8 @@ let
     src = pkgs.fetchFromGitHub {
       owner = "Aietes";
       repo = "esp32.nvim";
-      rev = "112b4b052b7d3ccd361a53e683808435a4ecaf5a";
-      hash = "sha256-2A236Nrx8BTvUnvqaaiZdXV17pxmTFhGKQ+adEJghik=";
+      rev = "57b3d174c3a063c3894bc41ddcf0e0289e7277e4";
+      hash = "sha256-VbV2fGKcCftbx69NdiJw5gFC8LZqlsYUxexId9f0hOs=";
     };
   };
 in
@@ -301,8 +301,8 @@ in
         src = pkgs.fetchFromGitHub {
           owner = "seblyng";
           repo = "roslyn.nvim";
-          rev = "b62d1a588765f0aa1b46ed260252c9e456408835"; # main
-          hash = "sha256-j5+Kg4B1flk4TwkZKRDW7tHbaoUyE5dKGypXsd9+qSw=";
+          rev = "7d8c166a0c70473ffa558d4d2430769d581fa8dd"; # main
+          hash = "sha256-6e3j9GkeZEqV6gaf8ooODgHYmlwyqwH082qmuXZE6kU=";
         };
       });
       settings = {
@@ -425,8 +425,8 @@ in
         src = pkgs.fetchFromGitHub {
           owner = "nvim-neotest";
           repo = "neotest";
-          rev = "fd0b7986dd0ae04e38ec7dc0c78a432e3820839c"; # master
-          hash = "sha256-tcbO1138SICtWg2ER973KcZvY18QvAW72MW0si6abFI=";
+          rev = "1c529a1ef9c82e8131e872368415cecc2bb86ea2"; # master
+          hash = "sha256-Mw7G/MOtUrWtr7V5srKojVeeGzK/KV57rBUwaOtVAhw=";
         };
       });
       settings = {
@@ -443,8 +443,8 @@ in
             src = pkgs.fetchFromGitHub {
               owner = "orjangj";
               repo = "neotest-ctest";
-              rev = "1cadcb9ddb88ece4a4c0d0c9d054f80b66e7354c"; # main
-              hash = "sha256-LiS/jg/XlMWvpB8CvHNXWiq2rrj2dGj//NsCTGUFjM8=";
+              rev = "cb3abe936693376df8830dfb0c3706367759b142"; # main
+              hash = "sha256-rH1aC8ml3iugFkWdM9uyE9KcK8pQwq1O3Man/5esWKc=";
             };
           });
         };
