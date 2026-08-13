@@ -301,14 +301,14 @@ in
         src = pkgs.fetchFromGitHub {
           owner = "seblyng";
           repo = "roslyn.nvim";
-          rev = "7d8c166a0c70473ffa558d4d2430769d581fa8dd"; # main
-          hash = "sha256-6e3j9GkeZEqV6gaf8ooODgHYmlwyqwH082qmuXZE6kU=";
+          rev = "de9a98d61ed3fd01b5016eea5fe9e32f1a4c7cfb"; # main
+          hash = "sha256-dSzC4A0jnetm5rNTy85bilUxcge+ERveSjOZ5p3gg54=";
         };
       });
       settings = {
         filewatching = "off";
       };
-   };
+    };
 
     sleuth.enable = true;
     web-devicons.enable = true;

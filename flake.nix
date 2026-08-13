@@ -20,10 +20,15 @@
       perSystem =
         { system, ... }:
         let
+          pkgs = import inputs.nixpkgs {
+            inherit system;
+            config.allowUnfree = true;
+          };
+
           nixvimLib = nixvim.lib.${system};
           nixvim' = nixvim.legacyPackages.${system};
           nixvimModule = {
-            inherit system;
+            inherit pkgs;
             module = import ./config.nix;
           };
           nvim = nixvim'.makeNixvimWithModule nixvimModule;
