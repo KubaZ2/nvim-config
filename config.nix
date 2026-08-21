@@ -36,8 +36,8 @@ let
     src = pkgs.fetchFromGitHub {
       owner = "Aietes";
       repo = "esp32.nvim";
-      rev = "57b3d174c3a063c3894bc41ddcf0e0289e7277e4";
-      hash = "sha256-VbV2fGKcCftbx69NdiJw5gFC8LZqlsYUxexId9f0hOs=";
+      rev = "56f4853173b68e358d9a9f4ea7c9fb5502b0f80f";
+      hash = "sha256-ovRXebGVOO7Ky2WxfgyrrqxwpmNf4xIQ2QkrYjxcn0s=";
     };
   };
 in
@@ -47,6 +47,7 @@ in
   extraPackages = [
     pkgs.fswatch
     pkgs.delve
+    pkgs.clang-tools
   ];
 
   extraPlugins = [
@@ -342,7 +343,6 @@ in
     lsp = {
       enable = true;
       servers = {
-        # clangd is enabled by lua
         nixd.enable = true;
         pyright.enable = true;
         ruff.enable = true;

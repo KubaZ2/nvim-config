@@ -14,9 +14,27 @@ if is_esp32 then
     return require('esp32')
   end
 
-  esp32().setup();
+  esp32().find_esp_clangd = function()
+    for dir in string.gmatch(vim.env.PATH, "([^:]+)") do
+      local candidate = dir .. "/clangd"
 
-  vim.lsp.config('clangd', esp32().lsp_config())
+      if vim.fn.executable(candidate) == 1 then
+        local version = vim.fn.system({candidate, "--version"})
+        if version and version:match("espressif") then
+          return candidate
+        end
+      end
+    end
+    return nil
+  end
+
+  esp32().setup()
+
+  local config = esp32().lsp_config()
+
+  config.capabilities = require("blink-cmp").get_lsp_capabilities(config.capabilities)
+
+  vim.lsp.config('clangd', config)
 
   function command(cmd)
     esp32().command(cmd)
@@ -135,6 +153,10 @@ if is_esp32 then
   for _, mapping in ipairs(esp32_keymap) do
     vim.keymap.set(mapping.mode, mapping.key, mapping.action, mapping.options)
   end
+else
+  vim.lsp.config('clangd', {
+    capabilities = require("blink-cmp").get_lsp_capabilities(vim.lsp.protocol.make_client_capabilities()),
+  })
 end
 
 vim.lsp.enable('clangd')
