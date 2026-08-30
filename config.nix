@@ -10,7 +10,7 @@ let
 
   roslyn-filewatch-rust = pkgs.rustPlatform.buildRustPackage {
     pname = "roslyn-filewatch-rs";
-    version = "unstable";
+    version = "0.0.0";
     src = roslyn-filewatch-src;
     sourceRoot = "${roslyn-filewatch-src.name}/rust";
     cargoHash = "sha256-XS3ENNd2ILTVotURgafxa/Ou7JQuUIiAJySYBfAzvyY=";
@@ -40,6 +40,89 @@ let
       hash = "sha256-ovRXebGVOO7Ky2WxfgyrrqxwpmNf4xIQ2QkrYjxcn0s=";
     };
   };
+
+  agent-mcp-dotnet-sdk = pkgs.dotnetCorePackages.sdk_11_0-bin;
+
+  agent-mcp-deps-to-exclude = builtins.foldl' (acc: item:
+      acc // {
+        ${item.pname} = (acc.${item.pname} or {}) // {
+          ${item.version} = {};
+        };
+      }
+    ) {} agent-mcp-dotnet-sdk.packages;
+
+  agent-mcp-deps = builtins.fromJSON (builtins.readFile ./agent-mcp/deps.json);
+
+  agent-mcp-deps-filtered = builtins.filter (dep: !(agent-mcp-deps-to-exclude ? ${dep.pname}.${dep.version})) agent-mcp-deps;
+
+  agent-mcp = pkgs.buildDotnetModule rec {
+    pname = "agent-mcp";
+    version = "0.0.0";
+    projectFile = "AgentMcp/AgentMcp.csproj";
+    dotnet-sdk = agent-mcp-dotnet-sdk;
+    nugetDeps = builtins.toFile "agent-mcp-deps-filtered.json" (builtins.toJSON agent-mcp-deps-filtered);
+    selfContainedBuild = true;
+    dotnetFlags = [
+      "-p:MinVerVersionOverride=${version}"
+    ];
+    buildInputs = [
+      pkgs.clang
+    ];
+    src = pkgs.fetchFromGitHub {
+      owner = "KubaZ2";
+      repo = "agent-mcp";
+      rev = "89504cc58a366c630323a1c737c3c382819edebd";
+      hash = "sha256-gqwJlyYI269n5EgmqVvkuNlBdAevEbXIFuXmFBE6d2s=";
+    };
+  };
+
+  filesystem-mcp = pkgs.rustPlatform.buildRustPackage {
+    pname = "rust-mcp-filesystem";
+    version = "0.0.0";
+    src = pkgs.fetchFromGitHub {
+      owner = "rust-mcp-stack";
+      repo = "rust-mcp-filesystem";
+      rev = "ef4797360ea03eec5375e03a6f10d092dfc6a5e0";
+      hash = "sha256-KkqYbbwmj6gd7cV6bNqSLz8en+9e5D4L9VX1sMxl0AU=";
+    };
+    cargoHash = "sha256-6QKZO0PDZZ99CKxdBXmxSJ7j44Wwx3fdTJihUiSkfw0=";
+  };
+
+  # filesystem-mcp = pkgs.buildNpmPackage {
+  #   pname = "mcp-server-filesystem";
+  #   version = "0.0.0";
+  #
+  #   src = pkgs.fetchFromGitHub {
+  #     owner = "sebastien-rosset";
+  #     repo = "modelcontextprotocol-servers";
+  #     rev = "2c0012c0ac8da31ab1127cf652ac5dbe9822c389";
+  #     hash = "sha256-LT8BGu3Ax6KOzMXj3JjBXxV2F79tu8XX02a6EWduUa8=";
+  #   };
+  #
+  #   nativeBuildInputs = [
+  #     pkgs.typescript
+  #   ];
+  #
+  #   dontNpmPrune = true;
+  #   npmWorkspace = "src/filesystem";
+  #   npmDepsHash = "sha256-oFeczlqBf2jElim1JKdCMUGsV6sH+S6kTi8Rc1m41Rs=";
+  #
+  #   installPhase = ''
+  #     runHook preInstall
+  #     mkdir -p $out/lib/node_modules/@modelcontextprotocol/servers
+  #     cp -R . $out/lib/node_modules/@modelcontextprotocol/servers
+  #     mkdir -p $out/bin
+  #     ln -s $out/lib/node_modules/@modelcontextprotocol/servers/src/filesystem/dist/index.js $out/bin/mcp-server-filesystem
+  #     runHook postInstall
+  #   '';
+  #   postInstall = ''
+  #     rm -rf $out/lib/node_modules/@modelcontextprotocol/servers/node_modules/@modelcontextprotocol/server-filesystem
+  #     rm -rf $out/lib/node_modules/@modelcontextprotocol/servers/node_modules/@modelcontextprotocol/server-memory
+  #     rm -rf $out/lib/node_modules/@modelcontextprotocol/servers/node_modules/@modelcontextprotocol/server-everything
+  #     rm -rf $out/lib/node_modules/@modelcontextprotocol/servers/node_modules/@modelcontextprotocol/server-sequential-thinking
+  #     rm -rf $out/lib/node_modules/@modelcontextprotocol/servers/node_modules/.bin
+  #   '';
+  # };
 in
 {
   colorscheme = "sonokai";
@@ -48,6 +131,11 @@ in
     pkgs.fswatch
     pkgs.delve
     pkgs.clang-tools
+    pkgs.nodejs
+    pkgs.uv
+    agent-mcp
+    filesystem-mcp
+    pkgs.mcp-server-git
   ];
 
   extraPlugins = [
@@ -254,6 +342,8 @@ in
         interactions = {
           chat = {
             adapter = "ollama";
+            opts.system_prompt = builtins.readFile ./codecompanion/system_prompt.txt;
+            tools.opts.system_prompt.enabled = false;
           };
         };
         adapters = {
@@ -267,10 +357,10 @@ in
                     },
                     schema = {
                       model = {
-                        default = "devstral-small-2:24b-instruct-2512-q4_K_M",
+                        default = "qwen3.6:27b",
                       },
                       num_ctx = {
-                        default = 48000,
+                        default = 32000,
                       },
                     },
                   })
@@ -279,18 +369,33 @@ in
             };
           };
         };
-        # mcp = {
-        #   servers = {
-        #     agent-mcp = {
-        #       cmd = [
-        #         "/nix/store/k6brwx3cs63lvrwd6ni0hypc9jcgapbk-dotnet-sdk-wrapped-10.0.301/bin/dotnet"
-        #         "/home/kuba/repos/agent-mcp/AgentMcp/bin/Debug/net10.0/AgentMcp.dll"
-        #         "--contentRoot"
-        #         "/home/kuba/repos/agent-mcp/AgentMcp/bin/Debug/net10.0"
-        #       ];
-        #     };
-        #   };
-        # };
+        mcp = {
+          servers = {
+            agents = {
+              cmd.__raw = ''
+                {
+                  "${agent-mcp}/bin/AgentMcp",
+                  "--config", "${./agent-mcp/master.ini}",
+                  "--Mcp:filesystem:Args:1", vim.fn.expand('%:p:h'),
+                  "--Mcp:git:Args:1", vim.fn.expand('%:p:h'),
+                  "--Mcp:subagents:Args:1", "${./agent-mcp/workers.ini}",
+                  "--Mcp:subagents:Args:3", vim.fn.expand('%:p:h'),
+                  "--Mcp:subagents:Args:5", vim.fn.expand('%:p:h'),
+                }
+              '';
+              tool_overrides = {
+                run_agent = {
+                  timeout = 60 * 60 * 1000; # 1 hour
+                };
+              };
+            };
+          };
+          opts = {
+            default_servers = [
+              "agents"
+            ];
+          };
+        };
       };
     };
 

@@ -1,0 +1,162 @@
+[
+  {
+    "pname": "CSharpToJsonSchema",
+    "version": "3.10.4",
+    "hash": "sha256-rYk4nd8ptZ0tM6uWdHahfrQ3W1XRXpFiqmxtJdL9ILc="
+  },
+  {
+    "pname": "CSharpToJsonSchema",
+    "version": "3.10.5",
+    "hash": "sha256-+AdBhJYvb7ppxpcxwGqcfAYQQKjAUik10SDz8IkoIn4="
+  },
+  {
+    "pname": "Meziantou.Framework.Globbing",
+    "version": "5.0.0",
+    "hash": "sha256-1qKHZTbm/caEWtyT5mU6jFcUS7vtv1jqcmU0471+kdc="
+  },
+  {
+    "pname": "Microsoft.AspNetCore.App.Runtime.linux-x64",
+    "version": "11.0.0-preview.6.26359.118",
+    "hash": "sha256-X2TU9cA/KKybh62W9G3cNUC/CUJP3lwBNv2LcdPpvm4="
+  },
+  {
+    "pname": "Microsoft.DotNet.ILCompiler",
+    "version": "11.0.0-preview.6.26359.118",
+    "hash": "sha256-OOUJXHD/iLyQl1HIpvHUGXo4K6fT8zIjDOza+sXLnhI="
+  },
+  {
+    "pname": "Microsoft.Extensions.AI",
+    "version": "10.9.0",
+    "hash": "sha256-eVml+f/xa/hXHDHeIY8j87kZfXJGORqrTSQE5pFsOCg="
+  },
+  {
+    "pname": "Microsoft.Extensions.AI.Abstractions",
+    "version": "10.7.0",
+    "hash": "sha256-OE+CAo+jRQyWBLwDMIdAxQp3o/W+1R9S0jciO485CbE="
+  },
+  {
+    "pname": "Microsoft.Extensions.AI.Abstractions",
+    "version": "10.8.3",
+    "hash": "sha256-e+fhDQZj77lN2+1gXVwDzP6Au2hSykTNuh3R547nynY="
+  },
+  {
+    "pname": "Microsoft.Extensions.AI.Abstractions",
+    "version": "10.9.0",
+    "hash": "sha256-F7GvgwHhmYO3qHZFHO2YW7no6bikwT2E8i/UGMWPLbk="
+  },
+  {
+    "pname": "Microsoft.Extensions.AI.OpenAI",
+    "version": "10.9.0",
+    "hash": "sha256-D7V1NcwNUWlDj0f91f+JLpdoGHAu0F5QTIub+GqMDt0="
+  },
+  {
+    "pname": "Microsoft.Extensions.Configuration",
+    "version": "11.0.0-preview.7.26381.103",
+    "hash": "sha256-N2HL2+6vFjiSbPIT+6xG5I4DEyGb/J8kzQZSu2rtnEc="
+  },
+  {
+    "pname": "Microsoft.Extensions.Configuration.Binder",
+    "version": "11.0.0-preview.7.26381.103",
+    "hash": "sha256-Sn/e+jjeu2/1tHzP3TyhfqsQVnLT2/TfRF3k/2jq5aw="
+  },
+  {
+    "pname": "Microsoft.Extensions.DependencyInjection",
+    "version": "11.0.0-preview.7.26381.103",
+    "hash": "sha256-mbVRsE7E4V+WFC6mqwVKR7au6n9sq4XzWs2lwixnYgg="
+  },
+  {
+    "pname": "Microsoft.Extensions.Logging",
+    "version": "11.0.0-preview.7.26381.103",
+    "hash": "sha256-maSW9j7us1vuje/8k8+aoEwI1NhDq7n/wj3F0PoacnQ="
+  },
+  {
+    "pname": "Microsoft.Extensions.Logging.Configuration",
+    "version": "11.0.0-preview.7.26381.103",
+    "hash": "sha256-UVIx4Hg+67fpMxsxSu+5XkmjrVEzZS8uph9L7EEyQFg="
+  },
+  {
+    "pname": "Microsoft.Extensions.Logging.Console",
+    "version": "11.0.0-preview.7.26381.103",
+    "hash": "sha256-23Wqjeb+LA98QrPiSTIvKTmmxDXnd2WlUFgmP+/CCFM="
+  },
+  {
+    "pname": "Microsoft.Extensions.Options.ConfigurationExtensions",
+    "version": "11.0.0-preview.7.26381.103",
+    "hash": "sha256-DIBbJBtQ2lJQTtsV/XaDKkWBWAq9k9M/o07DNkNw2ZM="
+  },
+  {
+    "pname": "Microsoft.NET.ILLink.Tasks",
+    "version": "11.0.0-preview.6.26359.118",
+    "hash": "sha256-TAomYAaMIgYf1W5jKgmkkVsqEuv5wTf2XB0rALt4tIk="
+  },
+  {
+    "pname": "Microsoft.NETCore.App.Runtime.linux-x64",
+    "version": "11.0.0-preview.6.26359.118",
+    "hash": "sha256-HLTCRRo63YkE/k9Ky33F1q1DG/OBJJ3vjjsBFsF2y84="
+  },
+  {
+    "pname": "Microsoft.NETCore.App.Runtime.NativeAOT.linux-x64",
+    "version": "11.0.0-preview.6.26359.118",
+    "hash": "sha256-zIzMzN8e9WJtB01iuCjMtgIaMbzwG28/9xaCLlQWEVw="
+  },
+  {
+    "pname": "MinVer",
+    "version": "7.0.0",
+    "hash": "sha256-cj7+c2Mhn88ljnLepg/0HMPJto5yTTSbspia/TRu1es="
+  },
+  {
+    "pname": "ModelContextProtocol",
+    "version": "2.2.0",
+    "hash": "sha256-2XBOEtVBLJcUfHTdiVJEELuthuCbyWRyE02ccmnVxvw="
+  },
+  {
+    "pname": "ModelContextProtocol.AspNetCore",
+    "version": "2.2.0",
+    "hash": "sha256-cbhnDzAoE/N2XkuoaFJK6n8I5tIlKQ5oXNwjE+m9jic="
+  },
+  {
+    "pname": "ModelContextProtocol.Core",
+    "version": "2.2.0",
+    "hash": "sha256-FGsoB511LOIWZR9IKH9YRukGHhUlwIGBw4VP7xobero="
+  },
+  {
+    "pname": "ModelContextProtocol.Extensions.Tasks",
+    "version": "2.2.0",
+    "hash": "sha256-FcqNU3uCq3+Ivjo69Rlrmzdy3lZRYEVcVafaqhH2bTg="
+  },
+  {
+    "pname": "Ollama",
+    "version": "1.15.2-dev.8",
+    "hash": "sha256-wqagM03lz3VHD12gzzRh6Ga8RES/PBoOWoSxfltpDr4="
+  },
+  {
+    "pname": "OpenAI",
+    "version": "2.12.0",
+    "hash": "sha256-qbmebyUqK+Bxli6CuFyQ8xBr0inFKPKlZhpRBi0XGr0="
+  },
+  {
+    "pname": "runtime.linux-x64.Microsoft.DotNet.ILCompiler",
+    "version": "11.0.0-preview.6.26359.118",
+    "hash": "sha256-fxnQ4i6jE3W3+Mgp8YasLggoleFzNRGXqAJUMh8D0OY="
+  },
+  {
+    "pname": "System.ClientModel",
+    "version": "1.14.0",
+    "hash": "sha256-r0vVFXVIk+dUicWBhsVBDUsvnrLZKbRWHuH4bprcnS8="
+  },
+  {
+    "pname": "System.Memory.Data",
+    "version": "10.0.3",
+    "hash": "sha256-HefKyCuNJ7bONOVqGi2WScG6XIoFyfGSwTQM9Ol06+U="
+  },
+  {
+    "pname": "System.Numerics.Tensors",
+    "version": "10.0.11",
+    "hash": "sha256-SaT0Uhv0zkipt5QP3f7fC6iDu3P7d/niRtSJbWNIywE="
+  },
+  {
+    "pname": "tryAGI.Anthropic",
+    "version": "3.8.3",
+    "hash": "sha256-OXntmrVJtshU0xiQF3rXUg5G2W5KjtpfR7b4GIjIh9o="
+  }
+]
