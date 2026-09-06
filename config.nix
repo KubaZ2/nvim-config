@@ -1,36 +1,6 @@
 { pkgs, ... }:
 
 let
-  roslyn-filewatch-src = pkgs.fetchFromGitHub {
-    owner = "khoido2003";
-    repo = "roslyn-filewatch.nvim";
-    rev = "e028a3b00f9898f718f963896413bcf54f711d1b";
-    hash = "sha256-ayNOsSKipk452UAwutsNHh5APuco9lzrvHbiNg4t8cQ=";
-  };
-
-  roslyn-filewatch-rust = pkgs.rustPlatform.buildRustPackage {
-    pname = "roslyn-filewatch-rs";
-    version = "0.0.0";
-    src = roslyn-filewatch-src;
-    sourceRoot = "${roslyn-filewatch-src.name}/rust";
-    cargoHash = "sha256-XS3ENNd2ILTVotURgafxa/Ou7JQuUIiAJySYBfAzvyY=";
-  };
-
-  roslyn-filewatch = pkgs.vimUtils.buildVimPlugin {
-    name = "roslyn-filewatch";
-    src = roslyn-filewatch-src;
-    doCheck = false;
-
-    postInstall =
-      let
-        ext = pkgs.stdenv.hostPlatform.extensions.sharedLibrary;
-      in
-        ''
-          mkdir -p $out/lua
-          cp ${roslyn-filewatch-rust}/lib/libroslyn_filewatch_rs${ext} $out/lua/roslyn_filewatch_rs${ext}
-        '';
-  };
-
   esp32 = pkgs.vimUtils.buildVimPlugin {
     name = "esp32";
     src = pkgs.fetchFromGitHub {
@@ -57,6 +27,7 @@ let
 
   agent-mcp = pkgs.buildDotnetModule rec {
     pname = "agent-mcp";
+    executables = [ "agent-mcp" ];
     version = "0.0.0";
     projectFile = "AgentMcp/AgentMcp.csproj";
     dotnet-sdk = agent-mcp-dotnet-sdk;
@@ -71,58 +42,22 @@ let
     src = pkgs.fetchFromGitHub {
       owner = "KubaZ2";
       repo = "agent-mcp";
-      rev = "89504cc58a366c630323a1c737c3c382819edebd";
-      hash = "sha256-gqwJlyYI269n5EgmqVvkuNlBdAevEbXIFuXmFBE6d2s=";
+      rev = "cef32426629135e255eeb4b4d83428d4a8f9792b";
+      hash = "sha256-xjGMurYhiZG137WiAfN7g+1VJnSwQUe5BOKTNqc+WoE=";
     };
   };
 
   filesystem-mcp = pkgs.rustPlatform.buildRustPackage {
-    pname = "rust-mcp-filesystem";
+    pname = "agentic-filesystem-mcp";
     version = "0.0.0";
     src = pkgs.fetchFromGitHub {
-      owner = "rust-mcp-stack";
-      repo = "rust-mcp-filesystem";
-      rev = "ef4797360ea03eec5375e03a6f10d092dfc6a5e0";
-      hash = "sha256-KkqYbbwmj6gd7cV6bNqSLz8en+9e5D4L9VX1sMxl0AU=";
+      owner = "KubaZ2";
+      repo = "agentic-filesystem-mcp";
+      rev = "3aa6f792fd762f15b49f14b7feac81e2b11abbba";
+      hash = "sha256-ME/ZXnJlAINzPmI3F9hcURET90bPjErKaK/70cMOvv8=";
     };
-    cargoHash = "sha256-6QKZO0PDZZ99CKxdBXmxSJ7j44Wwx3fdTJihUiSkfw0=";
+    cargoHash = "sha256-9gPpp/9E9c4KhoRNhNP6K273nxrKFcHs/38SUR6IQEo=";
   };
-
-  # filesystem-mcp = pkgs.buildNpmPackage {
-  #   pname = "mcp-server-filesystem";
-  #   version = "0.0.0";
-  #
-  #   src = pkgs.fetchFromGitHub {
-  #     owner = "sebastien-rosset";
-  #     repo = "modelcontextprotocol-servers";
-  #     rev = "2c0012c0ac8da31ab1127cf652ac5dbe9822c389";
-  #     hash = "sha256-LT8BGu3Ax6KOzMXj3JjBXxV2F79tu8XX02a6EWduUa8=";
-  #   };
-  #
-  #   nativeBuildInputs = [
-  #     pkgs.typescript
-  #   ];
-  #
-  #   dontNpmPrune = true;
-  #   npmWorkspace = "src/filesystem";
-  #   npmDepsHash = "sha256-oFeczlqBf2jElim1JKdCMUGsV6sH+S6kTi8Rc1m41Rs=";
-  #
-  #   installPhase = ''
-  #     runHook preInstall
-  #     mkdir -p $out/lib/node_modules/@modelcontextprotocol/servers
-  #     cp -R . $out/lib/node_modules/@modelcontextprotocol/servers
-  #     mkdir -p $out/bin
-  #     ln -s $out/lib/node_modules/@modelcontextprotocol/servers/src/filesystem/dist/index.js $out/bin/mcp-server-filesystem
-  #     runHook postInstall
-  #   '';
-  #   postInstall = ''
-  #     rm -rf $out/lib/node_modules/@modelcontextprotocol/servers/node_modules/@modelcontextprotocol/server-filesystem
-  #     rm -rf $out/lib/node_modules/@modelcontextprotocol/servers/node_modules/@modelcontextprotocol/server-memory
-  #     rm -rf $out/lib/node_modules/@modelcontextprotocol/servers/node_modules/@modelcontextprotocol/server-everything
-  #     rm -rf $out/lib/node_modules/@modelcontextprotocol/servers/node_modules/@modelcontextprotocol/server-sequential-thinking
-  #     rm -rf $out/lib/node_modules/@modelcontextprotocol/servers/node_modules/.bin
-  #   '';
-  # };
 in
 {
   colorscheme = "sonokai";
@@ -145,12 +80,11 @@ in
       src = pkgs.fetchFromGitHub {
         owner = "Nsidorenco";
         repo = "neotest-vstest";
-        rev = "8588c3c988c7ed49879dddf937b42681cfa7ce30"; # main
-        hash = "sha256-Bqs3yK5OGkOJUv7lJKpUPyIH74x3SudflEIEbWb8i0o=";
+        rev = "de30c7978937d07e6d29ab7807a00fad1c61120b"; # main
+        hash = "sha256-/keFBE17+jjbyLor60CjxwYvcUHfyA/Bod1Lel9dRps=";
       };
       doCheck = false;
     })
-    roslyn-filewatch
     esp32
   ];
 
@@ -323,19 +257,6 @@ in
   ];
 
   plugins = {
-    # avante = {
-    #   enable = true;
-    #   settings = {
-    #     provider = "ollama";
-    #     providers = {
-    #       ollama = {
-    #         endpoint = "http://127.0.0.1:11434";
-    #         model = "devstral-small-2:24b-instruct-2512-q4_K_M";
-    #       };
-    #     };
-    #   };
-    # };
-
     codecompanion = {
       enable = true;
       settings = {
@@ -374,7 +295,7 @@ in
             agents = {
               cmd.__raw = ''
                 {
-                  "${agent-mcp}/bin/AgentMcp",
+                  "${agent-mcp}/bin/agent-mcp",
                   "--config", "${./agent-mcp/master.ini}",
                   "--Mcp:filesystem:Args:1", vim.fn.expand('%:p:h'),
                   "--Mcp:git:Args:1", vim.fn.expand('%:p:h'),
@@ -384,7 +305,7 @@ in
                 }
               '';
               tool_overrides = {
-                run_agent = {
+                agent = {
                   timeout = 60 * 60 * 1000; # 1 hour
                 };
               };
@@ -412,7 +333,7 @@ in
         };
       });
       settings = {
-        filewatching = "off";
+        filewatching = "roslyn";
       };
     };
 
@@ -535,8 +456,8 @@ in
         src = pkgs.fetchFromGitHub {
           owner = "nvim-neotest";
           repo = "neotest";
-          rev = "1c529a1ef9c82e8131e872368415cecc2bb86ea2"; # master
-          hash = "sha256-Mw7G/MOtUrWtr7V5srKojVeeGzK/KV57rBUwaOtVAhw=";
+          rev = "27bf921498043f7ecd821d6db68d05de244bbd02"; # master
+          hash = "sha256-BiU0OEN8kTbPbLr0f1ueHXFWwQN8djXlqqInFlV01rM=";
         };
       });
       settings = {
@@ -561,10 +482,6 @@ in
       };
     };
 
-    # copilot-lsp = {
-    #   enable = true;
-    # };
-
     copilot-lua = {
       enable = true;
       settings = {
@@ -577,13 +494,6 @@ in
         filetypes = {
           __raw = "{ ['*'] = true }";
         };
-        # nes = {
-        #   enabled = true;
-        #   keymap = {
-        #     accept_and_goto = "<leader>l";
-        #     dismiss = "<Esc>";
-        #   };
-        # };
       };
     };
   };
