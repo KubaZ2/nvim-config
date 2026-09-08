@@ -278,7 +278,7 @@ in
                     },
                     schema = {
                       model = {
-                        default = "qwen3.6:27b",
+                        default = "qwen3.8:27b",
                       },
                       num_ctx = {
                         default = 32000,
