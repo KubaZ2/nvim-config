@@ -42,8 +42,8 @@ let
     src = pkgs.fetchFromGitHub {
       owner = "KubaZ2";
       repo = "agent-mcp";
-      rev = "cef32426629135e255eeb4b4d83428d4a8f9792b";
-      hash = "sha256-xjGMurYhiZG137WiAfN7g+1VJnSwQUe5BOKTNqc+WoE=";
+      rev = "43574357d3c1486262b8f50047b5704c66670d51";
+      hash = "sha256-1RA4RCiI4GHDC/pp2fK2bUETe10vjMCoD1odU2zNpSY=";
     };
   };
 
@@ -53,10 +53,10 @@ let
     src = pkgs.fetchFromGitHub {
       owner = "KubaZ2";
       repo = "agentic-filesystem-mcp";
-      rev = "3aa6f792fd762f15b49f14b7feac81e2b11abbba";
-      hash = "sha256-ME/ZXnJlAINzPmI3F9hcURET90bPjErKaK/70cMOvv8=";
+      rev = "9659125496e8323027ff61cd89d483a24ba0e975";
+      hash = "sha256-S5t0aOUQrxrZA0h5HvZSW3+oq1/DhmTRvvBqXC88vS8=";
     };
-    cargoHash = "sha256-9gPpp/9E9c4KhoRNhNP6K273nxrKFcHs/38SUR6IQEo=";
+    cargoHash = "sha256-YDwkL0nVg5DvKkSFLb/oV6gx6Lk9lHjjuC6eWtrkf7c=";
   };
 in
 {
@@ -281,7 +281,7 @@ in
                         default = "qwen3.8:27b",
                       },
                       num_ctx = {
-                        default = 32000,
+                        default = 58000,
                       },
                     },
                   })
