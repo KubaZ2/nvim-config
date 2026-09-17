@@ -68,6 +68,7 @@ in
     pkgs.clang-tools
     pkgs.nodejs
     pkgs.uv
+    pkgs.vscode-extensions.vadimcn.vscode-lldb.adapter
     agent-mcp
     filesystem-mcp
     pkgs.mcp-server-git
@@ -337,6 +338,8 @@ in
       };
     };
 
+    rustaceanvim.enable = true;
+
     sleuth.enable = true;
     web-devicons.enable = true;
     lualine.enable = true;
@@ -374,11 +377,6 @@ in
         ruff.enable = true;
         asm_lsp.enable = true;
         gopls.enable = true;
-        rust_analyzer = {
-          enable = true;
-          installCargo = false;
-          installRustc = false;
-        };
       };
       keymaps.lspBuf = {
         "gd" = "definition";
@@ -463,6 +461,7 @@ in
       settings = {
         adapters = [
           { __raw = "require('neotest-vstest')"; }
+          { __raw = "require('rustaceanvim.neotest')"; }
         ];
       };
       adapters = {
