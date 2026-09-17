@@ -1,6 +1,17 @@
 { pkgs, ... }:
 
 let
+  neotest-vstest = pkgs.vimUtils.buildVimPlugin {
+      name = "neotest-vstest";
+      src = pkgs.fetchFromGitHub {
+        owner = "Nsidorenco";
+        repo = "neotest-vstest";
+        rev = "de30c7978937d07e6d29ab7807a00fad1c61120b"; # main
+        hash = "sha256-/keFBE17+jjbyLor60CjxwYvcUHfyA/Bod1Lel9dRps=";
+      };
+      doCheck = false;
+    };
+
   esp32 = pkgs.vimUtils.buildVimPlugin {
     name = "esp32";
     src = pkgs.fetchFromGitHub {
@@ -76,16 +87,7 @@ in
 
   extraPlugins = [
     pkgs.vimPlugins.sonokai
-    (pkgs.vimUtils.buildVimPlugin {
-      name = "neotest-vstest";
-      src = pkgs.fetchFromGitHub {
-        owner = "Nsidorenco";
-        repo = "neotest-vstest";
-        rev = "de30c7978937d07e6d29ab7807a00fad1c61120b"; # main
-        hash = "sha256-/keFBE17+jjbyLor60CjxwYvcUHfyA/Bod1Lel9dRps=";
-      };
-      doCheck = false;
-    })
+    neotest-vstest
     esp32
   ];
 
@@ -329,8 +331,8 @@ in
         src = pkgs.fetchFromGitHub {
           owner = "seblyng";
           repo = "roslyn.nvim";
-          rev = "bf1bd4e70bc7068d1b4aebf4ce03cc19a86615be"; # main
-          hash = "sha256-YycY9uzShSxnKKJZxPLjOKPiwGfodOnHvrrFhqemcVI=";
+          rev = "de9a98d61ed3fd01b5016eea5fe9e32f1a4c7cfb"; # main
+          hash = "sha256-dSzC4A0jnetm5rNTy85bilUxcge+ERveSjOZ5p3gg54=";
         };
       });
       settings = {
