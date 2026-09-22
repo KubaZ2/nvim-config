@@ -96,8 +96,8 @@
   },
   {
     "pname": "Ollama",
-    "version": "1.15.2-dev.15",
-    "hash": "sha256-x9Dw5h6NqgRvaCI508m3lBSQ8uxCc6e5lKOLP2Az+w0="
+    "version": "1.15.2-dev.16",
+    "hash": "sha256-RW+noBOVEQ0TUf1lLn+Y746niAEc5SKT2EwydKydC1E="
   },
   {
     "pname": "OpenAI",

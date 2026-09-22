@@ -53,8 +53,8 @@ let
     src = pkgs.fetchFromGitHub {
       owner = "KubaZ2";
       repo = "agent-mcp";
-      rev = "f623d6dff73137e44c5ab79cd8a7858aaa5703dc";
-      hash = "sha256-PwR/kPiX3dLn38EDapd6huRRxkukv5K3H6chUcaNH1k=";
+      rev = "754f188110977f395854a6dc8525b39ae3cf7450";
+      hash = "sha256-ZJfcrEiJpE5sIyMKcPtppPQCs/TrD7U55nGDKHdeVSU=";
     };
   };
 
