@@ -64,8 +64,8 @@ let
     src = pkgs.fetchFromGitHub {
       owner = "KubaZ2";
       repo = "agentic-filesystem-mcp";
-      rev = "26856c6d0a8243d8a670f764001ac8db34fd4818";
-      hash = "sha256-kHAvcTXzlWbyXgThxqgIQVqxV1lfxa9ul4ca8tN6CVU=";
+      rev = "7ce483509811adc978161aa07604a092f7896e45";
+      hash = "sha256-rA7CBfCUEVX2IYijK86fDmbC1EB1uw6FOYYC7jYrus4=";
     };
     cargoHash = "sha256-ujOwhcgPijcpKsjmcbuFUrwPppgYVB54ixf+A9Z4KpI=";
   };
