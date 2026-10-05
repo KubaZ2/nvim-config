@@ -17,8 +17,8 @@ let
     src = pkgs.fetchFromGitHub {
       owner = "Aietes";
       repo = "esp32.nvim";
-      rev = "56f4853173b68e358d9a9f4ea7c9fb5502b0f80f";
-      hash = "sha256-ovRXebGVOO7Ky2WxfgyrrqxwpmNf4xIQ2QkrYjxcn0s=";
+      rev = "faf978cf47290d624019b4bf5e54a4aa5f1abc67";
+      hash = "sha256-vfThlDbcp4r3AExUJQNLnsp/L1JVKFz8XvLpKnLbRt0=";
     };
   };
 
@@ -53,8 +53,8 @@ let
     src = pkgs.fetchFromGitHub {
       owner = "KubaZ2";
       repo = "agent-mcp";
-      rev = "754f188110977f395854a6dc8525b39ae3cf7450";
-      hash = "sha256-ZJfcrEiJpE5sIyMKcPtppPQCs/TrD7U55nGDKHdeVSU=";
+      rev = "e3f1e45d7b40a3bb69e0fb12766ba79611f6217e";
+      hash = "sha256-bTxyUuiLP6L+P11Spc71Iv6+PEj1okinRspwGVi9Sz0=";
     };
   };
 
@@ -257,9 +257,36 @@ in
       action = "<cmd>lua vim.lsp.buf.code_action()<CR>";
       options.desc = "Code Action";
     }
+    {
+      mode = "n";
+      key = "<Tab>";
+      action = "<cmd>bnext<CR>";
+      options.desc = "Next Buffer";
+    }
+    {
+      mode = "n";
+      key = "<S-Tab>";
+      action = "<cmd>bprevious<CR>";
+      options.desc = "Previous Buffer";
+    }
+    {
+      mode = "n";
+      key = "<leader>e";
+      action = "<cmd>Neotree toggle<CR>";
+      options.desc = "Toggle File Explorer";
+    }
   ];
 
   plugins = {
+    neo-tree = {
+      enable = true;
+      settings = {
+        close_if_last_window = true;
+        enable_git_status = true;
+        enable_diagnostics = true;
+      };
+    };
+
     codecompanion = {
       enable = true;
       settings = {
