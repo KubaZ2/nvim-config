@@ -6,8 +6,8 @@
   },
   {
     "pname": "CSharpToJsonSchema",
-    "version": "3.10.5",
-    "hash": "sha256-+AdBhJYvb7ppxpcxwGqcfAYQQKjAUik10SDz8IkoIn4="
+    "version": "3.10.6",
+    "hash": "sha256-6iSA0QHa3VIxhX2eF8Jy2c4S4Z3wziYB5P4AvDaBtKc="
   },
   {
     "pname": "Meziantou.Framework.Globbing",
@@ -48,11 +48,6 @@
     "pname": "Microsoft.Extensions.AI.Abstractions",
     "version": "10.8.3",
     "hash": "sha256-e+fhDQZj77lN2+1gXVwDzP6Au2hSykTNuh3R547nynY="
-  },
-  {
-    "pname": "Microsoft.Extensions.AI.Abstractions",
-    "version": "10.9.0",
-    "hash": "sha256-F7GvgwHhmYO3qHZFHO2YW7no6bikwT2E8i/UGMWPLbk="
   },
   {
     "pname": "Microsoft.Extensions.AI.OpenAI",
@@ -101,8 +96,8 @@
   },
   {
     "pname": "Ollama",
-    "version": "1.15.2-dev.27",
-    "hash": "sha256-W6B4PigQlNJZ7Na6mpSeu4lWo5CgJadEeWvoSh6qJ1U="
+    "version": "1.15.2-dev.30",
+    "hash": "sha256-65m9tL3H6p0DbKlxmE5rge2LZ6HX6D5SzpwoLrPZ/n8="
   },
   {
     "pname": "OpenAI",
