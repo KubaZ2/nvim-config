@@ -26,18 +26,18 @@
   },
   {
     "pname": "Microsoft.Extensions.AI",
-    "version": "10.10.0",
-    "hash": "sha256-Ju45i6Gshsns7pjR83Mwv4GHPChR9Zw5UfrtgqBDTmk="
-  },
-  {
-    "pname": "Microsoft.Extensions.AI.Abstractions",
-    "version": "10.10.0",
-    "hash": "sha256-z8ocgOAFGUCdu1JDRaXdUQLvr2FZOYwwpVIMr2RX8UU="
+    "version": "10.11.0",
+    "hash": "sha256-hRDLwl70LN3hzskxe7np/WyMLOZfs7mir2pzq3mqPSg="
   },
   {
     "pname": "Microsoft.Extensions.AI.Abstractions",
     "version": "10.10.1",
     "hash": "sha256-Uh49O67/B5p6wb8fimALoSt4Kbt0CihXTFzY3lNMXtU="
+  },
+  {
+    "pname": "Microsoft.Extensions.AI.Abstractions",
+    "version": "10.11.0",
+    "hash": "sha256-h+E2f4nYpJV/8oHfCXA8hgqTeGgwkw+yuh9dCvOtIkU="
   },
   {
     "pname": "Microsoft.Extensions.AI.Abstractions",
@@ -51,8 +51,8 @@
   },
   {
     "pname": "Microsoft.Extensions.AI.OpenAI",
-    "version": "10.10.1",
-    "hash": "sha256-U7TLAUUbXVRH79hIRD1pb+WtMnWC+wUUmZzp4admr9s="
+    "version": "10.11.0",
+    "hash": "sha256-5W5YMe3v6RRR/fWPmNKXf7ev0jH1MvmQO5BpBf/8kSI="
   },
   {
     "pname": "Microsoft.NET.ILLink.Tasks",
@@ -96,8 +96,8 @@
   },
   {
     "pname": "Ollama",
-    "version": "1.15.2-dev.30",
-    "hash": "sha256-65m9tL3H6p0DbKlxmE5rge2LZ6HX6D5SzpwoLrPZ/n8="
+    "version": "1.15.2-dev.33",
+    "hash": "sha256-J/7A2wvas33GTGMcSvJJQpSC3AiV69GqJbJ7ok7jSjQ="
   },
   {
     "pname": "OpenAI",
@@ -121,8 +121,8 @@
   },
   {
     "pname": "System.Numerics.Tensors",
-    "version": "10.0.12",
-    "hash": "sha256-fokX+Q/nJGcAi5Njuw+2KG6dF01tnRVSn/XKxOx4HNE="
+    "version": "10.0.13",
+    "hash": "sha256-DhQXeLkScnqUCHGhaeL25Wj6UU47hwOMpKdUYtMzJXM="
   },
   {
     "pname": "tryAGI.Anthropic",

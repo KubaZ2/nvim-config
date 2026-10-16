@@ -53,8 +53,8 @@ let
     src = pkgs.fetchFromGitHub {
       owner = "KubaZ2";
       repo = "agent-mcp";
-      rev = "5fd31df91db2647517c2a2a588311ae76bd00ebb";
-      hash = "sha256-kG4D1CHH8P+PxRmbUNapHKM6xZNs7xTwrnF7Clx1Joo=";
+      rev = "39ce0a5fcfba982fc75bebeeb2b5766be56286f8";
+      hash = "sha256-O3m3afvc3TuIyiDk5tMwZrvnk1jNuDROanbCG61njG8=";
     };
   };
 
@@ -69,6 +69,35 @@ let
     };
     cargoHash = "sha256-kKmRU17l9HPImWIm2J1s2b5od5UKXWeqxIzYejgdI80=";
   };
+
+  duckduckgo-mcp-pkgs = pkgs.python3Packages;
+
+  duckduckgo-mcp = duckduckgo-mcp-pkgs.buildPythonApplication rec {
+    pname = "duckduckgo-mcp-server";
+    version = "0.0.0";
+    pyproject = true;
+    src = pkgs.fetchFromGitHub {
+      owner = "nickclyde";
+      repo = "duckduckgo-mcp-server";
+      rev = "66956001cffe9017cbd8d9a78cc0ed3bd22df81e";
+      hash = "sha256-q6l2ZbDpu4ZcZA7QeXN7mBhI66VfMzR08jMuDAAPpW8=";
+    };
+
+    optional-dependencies = {
+      browser = [ duckduckgo-mcp-pkgs.curl-cffi ];
+    };
+
+    build-system = [ duckduckgo-mcp-pkgs.hatchling ];
+
+    dependencies = with duckduckgo-mcp-pkgs; [
+      beautifulsoup4
+      httpx
+      httpcore
+      mcp
+    ]
+    ++ mcp.optional-dependencies.cli
+    ++ optional-dependencies.browser;
+  };
 in
 {
   colorscheme = "sonokai";
@@ -82,6 +111,7 @@ in
     pkgs.vscode-extensions.vadimcn.vscode-lldb.adapter
     agent-mcp
     filesystem-mcp
+    duckduckgo-mcp
     pkgs.mcp-server-git
   ];
 
@@ -241,6 +271,12 @@ in
     }
     {
       mode = "n";
+      key = "<leader>cc";
+      action = "<cmd>CodeCompanionChat<CR>";
+      options.desc = "Open Chat";
+    }
+    {
+      mode = "n";
       key = "<leader>fe";
       action = "<cmd>lua vim.g.disable_autoformat = false<CR>";
       options.desc = "Enable Autoformat on Save";
@@ -293,33 +329,36 @@ in
       settings = {
         interactions = {
           chat = {
-            adapter = "ollama";
+            adapter = "llama-cpp";
             opts.system_prompt = builtins.readFile ./codecompanion/system_prompt.txt;
             tools.opts.system_prompt.enabled = false;
           };
         };
         adapters = {
           http = {
-            ollama = {
+            llama-cpp = {
               __raw = ''
                 function()
-                  return require('codecompanion.adapters').extend('ollama', {
+                  return require('codecompanion.adapters').extend('openai_compatible', {
                     env = {
-                      url = "http://127.0.0.1:11434",
+                      url = "http://127.0.0.1:9931",
                     },
                     schema = {
                       model = {
-                        default = "qwen3.8:27b",
-                      },
-                      num_ctx = {
-                        default = 58000,
+                        default = "AtomicChat/Qwen3.8-Flash-Next-GGUF:M64",
+                        choices = {
+                          "AtomicChat/Qwen3.8-Flash-Next-GGUF:M64",
+                          "unsloth/Qwen3.6-35B-A3B-GGUF:Q4_K_M",
+                        },
                       },
                     },
                   })
                 end
               '';
             };
+            opts.show_presets = false;
           };
+          acp.opts.show_presets = false;
         };
         mcp = {
           servers = {
