@@ -21,68 +21,19 @@ let
       hash = "sha256-vfThlDbcp4r3AExUJQNLnsp/L1JVKFz8XvLpKnLbRt0=";
     };
   };
-
-  agent-mcp-dotnet-sdk = pkgs.dotnetCorePackages.sdk_11_0-bin;
-
-  agent-mcp-deps-to-exclude = builtins.foldl' (acc: item:
-      acc // {
-        ${item.pname} = (acc.${item.pname} or {}) // {
-          ${item.version} = {};
-        };
-      }
-    ) {} agent-mcp-dotnet-sdk.packages;
-
-  agent-mcp-deps = builtins.fromJSON (builtins.readFile ./agent-mcp/deps.json);
-
-  agent-mcp-deps-filtered = builtins.filter (dep: !(agent-mcp-deps-to-exclude ? ${dep.pname}.${dep.version})) agent-mcp-deps;
-
-  agent-mcp = pkgs.buildDotnetModule rec {
-    pname = "agent-mcp";
-    executables = [ "agent-mcp" ];
-    version = "0.0.0";
-    projectFile = "AgentMcp/AgentMcp.csproj";
-    dotnet-sdk = agent-mcp-dotnet-sdk;
-    nugetDeps = builtins.toFile "agent-mcp-deps-filtered.json" (builtins.toJSON agent-mcp-deps-filtered);
-    selfContainedBuild = true;
-    dotnetFlags = [
-      "-p:MinVerVersionOverride=${version}"
-    ];
-    buildInputs = [
-      pkgs.clang
-    ];
-    src = pkgs.fetchFromGitHub {
-      owner = "KubaZ2";
-      repo = "agent-mcp";
-      rev = "5fd31df91db2647517c2a2a588311ae76bd00ebb";
-      hash = "sha256-kG4D1CHH8P+PxRmbUNapHKM6xZNs7xTwrnF7Clx1Joo=";
-    };
-  };
-
-  filesystem-mcp = pkgs.rustPlatform.buildRustPackage {
-    pname = "agentic-filesystem-mcp";
-    version = "0.0.0";
-    src = pkgs.fetchFromGitHub {
-      owner = "KubaZ2";
-      repo = "agentic-filesystem-mcp";
-      rev = "5652e7ba8123f3370d48f2fa0dffebe214aa6915";
-      hash = "sha256-Q8wMudh6wUnAcPbw7UUjFayMFv4TtPrNFuWu2WZIumM=";
-    };
-    cargoHash = "sha256-kKmRU17l9HPImWIm2J1s2b5od5UKXWeqxIzYejgdI80=";
-  };
 in
 {
+  imports = [
+    ./codecompanion.nix
+  ];
+
   colorscheme = "sonokai";
 
   extraPackages = [
     pkgs.fswatch
     pkgs.delve
     pkgs.clang-tools
-    pkgs.nodejs
-    pkgs.uv
     pkgs.vscode-extensions.vadimcn.vscode-lldb.adapter
-    agent-mcp
-    filesystem-mcp
-    pkgs.mcp-server-git
   ];
 
   extraPlugins = [
@@ -285,69 +236,6 @@ in
         enable_git_status = true;
         enable_diagnostics = true;
         log_to_file = false;
-      };
-    };
-
-    codecompanion = {
-      enable = true;
-      settings = {
-        interactions = {
-          chat = {
-            adapter = "ollama";
-            opts.system_prompt = builtins.readFile ./codecompanion/system_prompt.txt;
-            tools.opts.system_prompt.enabled = false;
-          };
-        };
-        adapters = {
-          http = {
-            ollama = {
-              __raw = ''
-                function()
-                  return require('codecompanion.adapters').extend('ollama', {
-                    env = {
-                      url = "http://127.0.0.1:11434",
-                    },
-                    schema = {
-                      model = {
-                        default = "qwen3.8:27b",
-                      },
-                      num_ctx = {
-                        default = 58000,
-                      },
-                    },
-                  })
-                end
-              '';
-            };
-          };
-        };
-        mcp = {
-          servers = {
-            agents = {
-              cmd.__raw = ''
-                {
-                  "${agent-mcp}/bin/agent-mcp",
-                  "--config", "${./agent-mcp/master.ini}",
-                  "--Mcp:filesystem:Args:1", vim.fn.expand('%:p:h'),
-                  "--Mcp:git:Args:1", vim.fn.expand('%:p:h'),
-                  "--Mcp:subagents:Args:1", "${./agent-mcp/workers.ini}",
-                  "--Mcp:subagents:Args:3", vim.fn.expand('%:p:h'),
-                  "--Mcp:subagents:Args:5", vim.fn.expand('%:p:h'),
-                }
-              '';
-              tool_overrides = {
-                agent = {
-                  timeout = 60 * 60 * 1000; # 1 hour
-                };
-              };
-            };
-          };
-          opts = {
-            default_servers = [
-              "agents"
-            ];
-          };
-        };
       };
     };
 
