@@ -340,7 +340,7 @@
                     '';
                   tool_overrides = {
                     agent = {
-                      timeout = 60 * 60 * 1000; # 1 hour
+                      timeout = 6 * 60 * 60 * 1000; # 6 hours
                     };
                   };
                 };
