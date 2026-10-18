@@ -1,3 +1,5 @@
+require('ipynb').setup()
+
 local esp32_indicators = vim.fs.find({ 'sdkconfig', 'sdkconfig.defaults' }, {
   path = vim.fn.getcwd(),
   upward = true,

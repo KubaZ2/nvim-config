@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, config, ... }:
 
 let
   neotest-vstest = pkgs.vimUtils.buildVimPlugin {
@@ -21,6 +21,25 @@ let
       hash = "sha256-vfThlDbcp4r3AExUJQNLnsp/L1JVKFz8XvLpKnLbRt0=";
     };
   };
+
+  ipynb-src = pkgs.fetchFromGitHub {
+    owner = "ajbucci";
+    repo = "ipynb.nvim";
+    rev = "9c06504b2597404eceda7da18fd68c0d55edbb4e";
+    hash = "sha256-us6+qm5mk6KmB0j8tNiUZeqpKYrtziOl4qrr9aac94c=";
+  };
+
+  ipynb = pkgs.vimUtils.buildVimPlugin {
+    name = "ipynb";
+    src = ipynb-src;
+  };
+
+  treesitter-ipynb-grammar = pkgs.tree-sitter.buildGrammar {
+    language = "ipynb";
+    version = "0.0.0";
+    src = ipynb-src;
+    location = "tree-sitter-ipynb";
+  };
 in
 {
   imports = [
@@ -40,6 +59,8 @@ in
     pkgs.vimPlugins.sonokai
     neotest-vstest
     esp32
+    ipynb
+    treesitter-ipynb-grammar
   ];
 
   globals.mapleader = " ";
@@ -331,10 +352,12 @@ in
 
     treesitter = {
       enable = true;
-      settings = {
-        highlight.enable = true;
-        indent.enable = true;
-      };
+
+      grammarPackages = config.plugins.treesitter.package.allGrammars ++ [ treesitter-ipynb-grammar ];
+      languageRegister.ipynb = "ipynb";
+
+      highlight.enable = true;
+      indent.enable = true;
     };
 
     blink-cmp = {
