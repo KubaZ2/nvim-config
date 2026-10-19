@@ -226,9 +226,68 @@ in
       action = "<cmd>Neotree toggle<CR>";
       options.desc = "Toggle File Explorer";
     }
+    {
+      mode = "n";
+      key = "<leader>nr";
+      action.__raw = "require('quarto.runner').run_cell";
+      options.desc = "Run Current Cell";
+    }
+    {
+      mode = "n";
+      key = "<leader>nA";
+      action.__raw = "require('quarto.runner').run_all";
+      options.desc = "Run All Cells";
+    }
+    {
+      mode = "n";
+      key = "<leader>na";
+      action.__raw = "require('quarto.runner').run_above";
+      options.desc = "Run All Cells Above";
+    }
   ];
 
   plugins = {
+    image.enable = true;
+
+    molten = {
+      enable = true;
+      settings = {
+        auto_open_output = true;
+        image_provider = "image.nvim";
+        wrap_output = true;
+        virt_text_output = true;
+        virt_lines_off_by_1 = true;
+      };
+    };
+
+    quarto = {
+      enable = true;
+      settings = {
+        lspFeatures = {
+          languages = ["python"];
+          chunks = "all";
+          diagnostics = {
+            enabled = true;
+            triggers = ["BufWritePost"];
+          };
+          completion.enabled = true;
+        };
+        codeRunner = {
+          enabled = true;
+          default_method = "molten";
+        };
+      };
+    };
+
+    jupytext = {
+      enable = true;
+      settings = {
+        style = "markdown";
+        output_extension = "md";
+        force_ft = "quarto";
+      };
+    };
+
     neo-tree = {
       enable = true;
       settings = {
@@ -292,7 +351,12 @@ in
       servers = {
         nixd.enable = true;
         pyright.enable = true;
-        ruff.enable = true;
+        ruff = {
+          enable = true;
+          onAttach.function = ''
+            client.server_capabilities.hoverProvider = false
+          '';
+        };
         asm_lsp.enable = true;
         gopls.enable = true;
       };
@@ -331,10 +395,8 @@ in
 
     treesitter = {
       enable = true;
-      settings = {
-        highlight.enable = true;
-        indent.enable = true;
-      };
+      highlight.enable = true;
+      indent.enable = true;
     };
 
     blink-cmp = {
