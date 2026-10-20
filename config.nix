@@ -258,6 +258,7 @@ in
         virt_text_output = true;
         virt_lines_off_by_1 = true;
       };
+      python3Dependencies = [];
     };
 
     quarto = {
