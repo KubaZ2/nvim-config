@@ -27,6 +27,9 @@ in
     ./codecompanion.nix
   ];
 
+  withPython3 = false;
+  withRuby = false;
+
   colorscheme = "sonokai";
 
   extraPackages = [
@@ -34,6 +37,7 @@ in
     pkgs.delve
     pkgs.clang-tools
     pkgs.vscode-extensions.vadimcn.vscode-lldb.adapter
+    pkgs.imagemagick
   ];
 
   extraPlugins = [
@@ -247,7 +251,12 @@ in
   ];
 
   plugins = {
-    image.enable = true;
+    image = {
+      enable = true;
+      settings = {
+        backend = "sixel";
+      };
+    };
 
     molten = {
       enable = true;
@@ -479,6 +488,8 @@ in
   extraConfigLuaPre = ''
     vim.g.netcoredbg_path = '${pkgs.netcoredbg}/bin/netcoredbg'
     vim.g.gdb_path = '${pkgs.gdb}/bin/gdb'
+    vim.g.python3_host_prog = vim.fn.exepath('python3')
+    vim.g.loaded_python3_provider = nil
   '';
   extraConfigLua = builtins.readFile ./config.lua;
 }
