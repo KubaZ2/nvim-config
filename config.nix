@@ -261,6 +261,30 @@ in
         action.__raw = "require('quarto.runner').run_above";
         options.desc = "Run All Cells Above";
       }
+      {
+        mode = "n";
+        key = "<leader>ni";
+        action.__raw = "<cmd>MoltenInterrupt<CR>";
+        options.desc = "Interrupt Cell";
+      }
+      {
+        mode = "n";
+        key = "<leader>nn";
+        action.__raw = "<cmd>MoltenInit<CR>";
+        options.desc = "Initialize Notebook";
+      }
+      {
+        mode = "n";
+        key = "<leader>noe";
+        action.__raw = "<cmd>MoltenExportOutput!<CR>";
+        options.desc = "Export Output";
+      }
+      {
+        mode = "n";
+        key = "<leader>noi";
+        action.__raw = "<cmd>MoltenImportOutput<CR>";
+        options.desc = "Import Output";
+      }
     ];
 
     plugins = {
