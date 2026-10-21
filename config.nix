@@ -34,11 +34,11 @@ in
     };
   };
 
-  config = {
-    imports = [
-      ./codecompanion.nix
-    ];
+  imports = [
+    ./codecompanion.nix
+  ];
 
+  config = {
     withPython3 = false;
     withRuby = false;
 
@@ -266,7 +266,7 @@ in
       image = lib.mkIf (config.image-backend != null) {
         enable = true;
         settings = {
-          backend = "sixel";
+          backend = config.image-backend;
         };
       };
 
