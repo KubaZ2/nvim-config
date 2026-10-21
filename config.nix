@@ -268,6 +268,7 @@ in
         enable = true;
         settings = {
           backend = config.image-backend;
+          processor = "magick_rock";
         };
       };
 
