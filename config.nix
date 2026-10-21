@@ -26,8 +26,9 @@ in
   options = {
     image-backend = lib.mkOption {
       type = lib.types.nullOr (lib.types.enum [
-        "sixel"
+        "kitty"
         "ueberzug"
+        "sixel"
       ]);
       default = null;
       description = "The backend to use for displaying images";
@@ -49,7 +50,7 @@ in
       pkgs.delve
       pkgs.clang-tools
       pkgs.vscode-extensions.vadimcn.vscode-lldb.adapter
-    ] ++ lib.optional (config.image-backend == "sixel") pkgs.imagemagick
+    ] ++ lib.optional (config.image-backend != null) pkgs.imagemagick
       ++ lib.optional (config.image-backend == "ueberzug") pkgs.ueberzugpp;
 
     extraPlugins = [
