@@ -299,7 +299,7 @@ in
       molten = {
         enable = true;
         settings = {
-          auto_open_output = true;
+          auto_open_output = false;
           image_provider = if config.image-backend == null then null else "image.nvim";
           wrap_output = true;
           virt_text_output = true;
