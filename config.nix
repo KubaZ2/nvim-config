@@ -285,6 +285,18 @@ in
         action = "<cmd>MoltenImportOutput<CR>";
         options.desc = "Import Output";
       }
+      {
+        mode = "n";
+        key = "<leader>noo";
+        action = "<cmd>noautocmd MoltenEnterOutput<CR>";
+        options.desc = "Enter Output";
+      }
+      {
+        mode = "n";
+        key = "<leader>nop";
+        action = "<cmd>MoltenImagePopup<CR>";
+        options.desc = "Open Image Popup";
+      }
     ];
 
     plugins = {
