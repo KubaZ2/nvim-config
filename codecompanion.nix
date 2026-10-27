@@ -18,6 +18,7 @@
 
       duckduckgo-mcp = duckduckgo-mcp-pkgs.buildPythonApplication rec {
         pname = "duckduckgo-mcp-server";
+        version = "0.0.0";
         pyproject = true;
         src = duckduckgo-mcp-server;
         optional-dependencies = {
