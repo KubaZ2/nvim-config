@@ -1,4 +1,4 @@
-{ pkgs, lib, config, agent-mcp, agentic-filesystem-mcp, duckduckgo-mcp-server, modelcontextprotocol-servers, ... }:
+{ pkgs, lib, config, agent-mcp, agentic-filesystem-mcp, duckduckgo-mcp-server, nixpkgs-mcp-server-git, ... }:
 {
   options = {
     models = lib.mkOption {
@@ -35,10 +35,11 @@
         ++ optional-dependencies.browser;
       };
 
-      git-mcp = pkgs.mcp-server-git.overrideAttrs (oldAttrs: {
-        version = "0.0.0";
-        src = modelcontextprotocol-servers;
-      });
+      git-mcp-pkgs = import nixpkgs-mcp-server-git {
+        system = pkgs.stdenv.hostPlatform.system;
+      };
+
+      git-mcp = git-mcp-pkgs.mcp-server-git;
     in
     {
       keymaps = [

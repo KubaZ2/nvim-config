@@ -12,7 +12,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     agent-mcp = {
-      url = "github:KubaZ2/agent-mcp/feature/flake-package";
+      url = "github:KubaZ2/agent-mcp";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     agentic-filesystem-mcp = {
@@ -23,10 +23,7 @@
       url = "github:nickclyde/duckduckgo-mcp-server";
       flake = false;
     };
-    modelcontextprotocol-servers = {
-      url = "github:modelcontextprotocol/servers";
-      flake = false;
-    };
+    nixpkgs-mcp-server-git.url = "github:drupol/nixpkgs/push-lqvmsouzqqtu";
   };
 
   outputs =
@@ -53,7 +50,7 @@
             inherit pkgs;
             module = import ./config.nix;
             extraSpecialArgs = {
-              inherit (inputs) agent-mcp agentic-filesystem-mcp duckduckgo-mcp-server modelcontextprotocol-servers;
+              inherit (inputs) agent-mcp agentic-filesystem-mcp duckduckgo-mcp-server nixpkgs-mcp-server-git;
             };
           };
           nvim = nixvim'.makeNixvimWithModule nixvimModule;

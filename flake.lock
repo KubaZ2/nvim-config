@@ -8,16 +8,15 @@
         "nuget-packageslock2nix": "nuget-packageslock2nix"
       },
       "locked": {
-        "lastModified": 1793064361,
-        "narHash": "sha256-MtnYBv7NAJW0wcFTFy6GXpduvv6wxvx72sKpniUOxpQ=",
+        "lastModified": 1793112273,
+        "narHash": "sha256-i2vyd78XqRumWjS7VOsQK6ReO7Cdr1tsUglSzUXoLuw=",
         "owner": "KubaZ2",
         "repo": "agent-mcp",
-        "rev": "d3f52ed177f10b846e84425c10714c72e352d5f9",
+        "rev": "eb4d432679d2d26c758e40a66c7e79d033ff7f27",
         "type": "github"
       },
       "original": {
         "owner": "KubaZ2",
-        "ref": "feature/flake-package",
         "repo": "agent-mcp",
         "type": "github"
       }
@@ -129,6 +128,22 @@
         "type": "github"
       }
     },
+    "nixpkgs-mcp-server-git": {
+      "locked": {
+        "lastModified": 1793121537,
+        "narHash": "sha256-jlbvcG9Z/fxCF5N+gP7bR5Mw4OEE9OaXHfwKIDiSxtE=",
+        "owner": "drupol",
+        "repo": "nixpkgs",
+        "rev": "6e9f29c8e7fd15fa8dc2a32e0e5cf2b6b604dd11",
+        "type": "github"
+      },
+      "original": {
+        "owner": "drupol",
+        "ref": "push-lqvmsouzqqtu",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixvim": {
       "inputs": {
         "flake-parts": "flake-parts_2",
@@ -179,6 +194,7 @@
         "duckduckgo-mcp-server": "duckduckgo-mcp-server",
         "flake-parts": "flake-parts",
         "nixpkgs": "nixpkgs",
+        "nixpkgs-mcp-server-git": "nixpkgs-mcp-server-git",
         "nixvim": "nixvim"
       }
     },
