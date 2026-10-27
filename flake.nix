@@ -19,6 +19,10 @@
       url = "github:KubaZ2/agentic-filesystem-mcp";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    duckduckgo-mcp-server = {
+      url = "github:nickclyde/duckduckgo-mcp-server";
+      flake = false;
+    };
   };
 
   outputs =
@@ -45,7 +49,7 @@
             inherit pkgs;
             module = import ./config.nix;
             extraSpecialArgs = {
-              inherit (inputs) agent-mcp agentic-filesystem-mcp;
+              inherit (inputs) agent-mcp agentic-filesystem-mcp duckduckgo-mcp-server;
             };
           };
           nvim = nixvim'.makeNixvimWithModule nixvimModule;

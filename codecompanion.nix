@@ -1,4 +1,4 @@
-{ pkgs, lib, config, agent-mcp, agentic-filesystem-mcp, ... }:
+{ pkgs, lib, config, agent-mcp, agentic-filesystem-mcp, duckduckgo-mcp-server, ... }:
 {
   options = {
     models = lib.mkOption {
@@ -18,21 +18,12 @@
 
       duckduckgo-mcp = duckduckgo-mcp-pkgs.buildPythonApplication rec {
         pname = "duckduckgo-mcp-server";
-        version = "0.0.0";
         pyproject = true;
-        src = pkgs.fetchFromGitHub {
-          owner = "nickclyde";
-          repo = "duckduckgo-mcp-server";
-          rev = "66956001cffe9017cbd8d9a78cc0ed3bd22df81e";
-          hash = "sha256-q6l2ZbDpu4ZcZA7QeXN7mBhI66VfMzR08jMuDAAPpW8=";
-        };
-
+        src = duckduckgo-mcp-server;
         optional-dependencies = {
           browser = [ duckduckgo-mcp-pkgs.curl-cffi ];
         };
-
         build-system = [ duckduckgo-mcp-pkgs.hatchling ];
-
         dependencies = with duckduckgo-mcp-pkgs; [
           beautifulsoup4
           httpx
