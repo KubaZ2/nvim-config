@@ -3,8 +3,18 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
-    nixvim.url = "github:nix-community/nixvim";
-    flake-parts.url = "github:hercules-ci/flake-parts";
+    nixvim = {
+      url = "github:nix-community/nixvim";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    flake-parts = {
+      url = "github:hercules-ci/flake-parts";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    agentic-filesystem-mcp = {
+      url = "github:KubaZ2/agentic-filesystem-mcp";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -30,6 +40,9 @@
           nixvimModule = {
             inherit pkgs;
             module = import ./config.nix;
+            extraSpecialArgs = {
+              inherit (inputs) agentic-filesystem-mcp;
+            };
           };
           nvim = nixvim'.makeNixvimWithModule nixvimModule;
         in

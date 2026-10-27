@@ -1,4 +1,4 @@
-{ pkgs, lib, config, ... }:
+{ pkgs, lib, config, agentic-filesystem-mcp, ... }:
 {
   options = {
     models = lib.mkOption {
@@ -46,17 +46,7 @@
         };
       };
 
-      filesystem-mcp = pkgs.rustPlatform.buildRustPackage {
-        pname = "agentic-filesystem-mcp";
-        version = "0.0.0";
-        src = pkgs.fetchFromGitHub {
-          owner = "KubaZ2";
-          repo = "agentic-filesystem-mcp";
-          rev = "5652e7ba8123f3370d48f2fa0dffebe214aa6915";
-          hash = "sha256-Q8wMudh6wUnAcPbw7UUjFayMFv4TtPrNFuWu2WZIumM=";
-        };
-        cargoHash = "sha256-kKmRU17l9HPImWIm2J1s2b5od5UKXWeqxIzYejgdI80=";
-      };
+      filesystem-mcp = agentic-filesystem-mcp.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
       duckduckgo-mcp-pkgs = pkgs.python3Packages;
 
