@@ -23,6 +23,10 @@
       url = "github:nickclyde/duckduckgo-mcp-server";
       flake = false;
     };
+    modelcontextprotocol-servers = {
+      url = "github:modelcontextprotocol/servers";
+      flake = false;
+    };
   };
 
   outputs =
@@ -49,7 +53,7 @@
             inherit pkgs;
             module = import ./config.nix;
             extraSpecialArgs = {
-              inherit (inputs) agent-mcp agentic-filesystem-mcp duckduckgo-mcp-server;
+              inherit (inputs) agent-mcp agentic-filesystem-mcp duckduckgo-mcp-server modelcontextprotocol-servers;
             };
           };
           nvim = nixvim'.makeNixvimWithModule nixvimModule;

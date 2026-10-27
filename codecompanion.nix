@@ -1,4 +1,4 @@
-{ pkgs, lib, config, agent-mcp, agentic-filesystem-mcp, duckduckgo-mcp-server, ... }:
+{ pkgs, lib, config, agent-mcp, agentic-filesystem-mcp, duckduckgo-mcp-server, modelcontextprotocol-servers, ... }:
 {
   options = {
     models = lib.mkOption {
@@ -34,6 +34,11 @@
         ++ mcp.optional-dependencies.cli
         ++ optional-dependencies.browser;
       };
+
+      git-mcp = pkgs.mcp-server-git.overrideAttrs (oldAttrs: {
+        version = "0.0.0";
+        src = modelcontextprotocol-servers;
+      });
     in
     {
       keymaps = [
@@ -130,7 +135,7 @@
                         # Args:1 is provided via CLI
                       };
                       "Mcp:git" = {
-                        Command = "${pkgs.mcp-server-git}/bin/mcp-server-git";
+                        Command = "${git-mcp}/bin/mcp-server-git";
                         "Args:0" = "--repository";
                         # Args:1 is provided via CLI
                         ToolNameFormat = "{1}";
@@ -226,7 +231,7 @@
                         # Args:1 is provided via CLI
                       };
                       "Mcp:git" = {
-                        Command = "${pkgs.mcp-server-git}/bin/mcp-server-git";
+                        Command = "${git-mcp}/bin/mcp-server-git";
                         "Args:0" = "--repository";
                         # Args:1 is provided via CLI
                         ToolNameFormat = "{1}";
