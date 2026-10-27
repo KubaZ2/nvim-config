@@ -11,6 +11,10 @@
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    agent-mcp = {
+      url = "github:KubaZ2/agent-mcp/feature/flake-package";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     agentic-filesystem-mcp = {
       url = "github:KubaZ2/agentic-filesystem-mcp";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -41,7 +45,7 @@
             inherit pkgs;
             module = import ./config.nix;
             extraSpecialArgs = {
-              inherit (inputs) agentic-filesystem-mcp;
+              inherit (inputs) agent-mcp agentic-filesystem-mcp;
             };
           };
           nvim = nixvim'.makeNixvimWithModule nixvimModule;

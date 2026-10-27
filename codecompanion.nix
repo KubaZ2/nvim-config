@@ -1,4 +1,4 @@
-{ pkgs, lib, config, agentic-filesystem-mcp, ... }:
+{ pkgs, lib, config, agent-mcp, agentic-filesystem-mcp, ... }:
 {
   options = {
     models = lib.mkOption {
@@ -10,43 +10,9 @@
 
   config = lib.mkIf (config.models != null) (
     let
-      agent-mcp-dotnet-sdk = pkgs.dotnetCorePackages.sdk_11_0-bin;
+      agent-mcp-pkg = agent-mcp.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
-      agent-mcp-deps-to-exclude = builtins.foldl' (acc: item:
-          acc // {
-            ${item.pname} = (acc.${item.pname} or {}) // {
-              ${item.version} = {};
-            };
-          }
-        ) {} agent-mcp-dotnet-sdk.packages;
-
-      agent-mcp-deps = builtins.fromJSON (builtins.readFile ./agent-mcp/deps.json);
-
-      agent-mcp-deps-filtered = builtins.filter (dep: !(agent-mcp-deps-to-exclude ? ${dep.pname}.${dep.version})) agent-mcp-deps;
-
-      agent-mcp = pkgs.buildDotnetModule rec {
-        pname = "agent-mcp";
-        executables = [ "agent-mcp" ];
-        version = "0.0.0";
-        projectFile = "AgentMcp/AgentMcp.csproj";
-        dotnet-sdk = agent-mcp-dotnet-sdk;
-        nugetDeps = builtins.toFile "agent-mcp-deps-filtered.json" (builtins.toJSON agent-mcp-deps-filtered);
-        selfContainedBuild = true;
-        dotnetFlags = [
-          "-p:MinVerVersionOverride=${version}"
-        ];
-        buildInputs = [
-          pkgs.clang
-        ];
-        src = pkgs.fetchFromGitHub {
-          owner = "KubaZ2";
-          repo = "agent-mcp";
-          rev = "39ce0a5fcfba982fc75bebeeb2b5766be56286f8";
-          hash = "sha256-O3m3afvc3TuIyiDk5tMwZrvnk1jNuDROanbCG61njG8=";
-        };
-      };
-
-      filesystem-mcp = agentic-filesystem-mcp.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      filesystem-mcp-pkg = agentic-filesystem-mcp.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
       duckduckgo-mcp-pkgs = pkgs.python3Packages;
 
@@ -167,7 +133,7 @@
                         ToolNameFormat = "{1}";
                       };
                       "Mcp:filesystem" = {
-                        Command = "${filesystem-mcp}/bin/agentic-filesystem-mcp";
+                        Command = "${filesystem-mcp-pkg}/bin/agentic-filesystem-mcp";
                         "Args:0" = "--root";
                         # Args:1 is provided via CLI
                       };
@@ -178,7 +144,7 @@
                         ToolNameFormat = "{1}";
                       };
                       "Mcp:subagents" = {
-                        Command = "${agent-mcp}/bin/agent-mcp";
+                        Command = "${agent-mcp-pkg}/bin/agent-mcp";
                         "Args:0" = "--config";
                         # Args:1 is provided via CLI
                         "Args:2" = "--Mcp:filesystem:Args:1";
@@ -263,7 +229,7 @@
                         ToolNameFormat = "{1}";
                       };
                       "Mcp:filesystem" = {
-                        Command = "${filesystem-mcp}/bin/agentic-filesystem-mcp";
+                        Command = "${filesystem-mcp-pkg}/bin/agentic-filesystem-mcp";
                         "Args:0" = "--root";
                         # Args:1 is provided via CLI
                       };
@@ -319,7 +285,7 @@
                   in
                     ''
                       {
-                        "${agent-mcp}/bin/agent-mcp",
+                        "${agent-mcp-pkg}/bin/agent-mcp",
                         "--config", "${master-ini}",
                         "--Mcp:filesystem:Args:1", vim.fn.expand('%:p:h'),
                         "--Mcp:git:Args:1", vim.fn.expand('%:p:h'),
