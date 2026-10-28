@@ -1,25 +1,15 @@
-{ pkgs, lib, config, ... }:
+{ pkgs, lib, config, neotest-vstest, esp32, roslyn-nvim, ... }:
 
 let
-  neotest-vstest = pkgs.vimUtils.buildVimPlugin {
+  neotest-vstest-plugin = pkgs.vimUtils.buildVimPlugin {
       name = "neotest-vstest";
-      src = pkgs.fetchFromGitHub {
-        owner = "Nsidorenco";
-        repo = "neotest-vstest";
-        rev = "de30c7978937d07e6d29ab7807a00fad1c61120b"; # main
-        hash = "sha256-/keFBE17+jjbyLor60CjxwYvcUHfyA/Bod1Lel9dRps=";
-      };
+      src = neotest-vstest;
       doCheck = false;
     };
 
-  esp32 = pkgs.vimUtils.buildVimPlugin {
+  esp32-plugin = pkgs.vimUtils.buildVimPlugin {
     name = "esp32";
-    src = pkgs.fetchFromGitHub {
-      owner = "Aietes";
-      repo = "esp32.nvim";
-      rev = "faf978cf47290d624019b4bf5e54a4aa5f1abc67";
-      hash = "sha256-vfThlDbcp4r3AExUJQNLnsp/L1JVKFz8XvLpKnLbRt0=";
-    };
+    src = esp32;
   };
 in
 {
@@ -55,8 +45,8 @@ in
 
     extraPlugins = [
       pkgs.vimPlugins.sonokai
-      neotest-vstest
-      esp32
+      neotest-vstest-plugin
+      esp32-plugin
     ];
 
     globals.mapleader = " ";
@@ -363,16 +353,9 @@ in
       roslyn = {
         enable = true;
         package = pkgs.vimPlugins.roslyn-nvim.overrideAttrs (old: {
-          src = pkgs.fetchFromGitHub {
-            owner = "seblyng";
-            repo = "roslyn.nvim";
-            rev = "de9a98d61ed3fd01b5016eea5fe9e32f1a4c7cfb"; # main
-            hash = "sha256-dSzC4A0jnetm5rNTy85bilUxcge+ERveSjOZ5p3gg54=";
-          };
+          src = roslyn-nvim;
         });
-        settings = {
-          filewatching = "roslyn";
-        };
+        settings.filewatching = "roslyn";
       };
 
       rustaceanvim.enable = true;
@@ -489,14 +472,6 @@ in
 
       neotest = {
         enable = true;
-        package = pkgs.vimPlugins.neotest.overrideAttrs (old: {
-          src = pkgs.fetchFromGitHub {
-            owner = "nvim-neotest";
-            repo = "neotest";
-            rev = "27bf921498043f7ecd821d6db68d05de244bbd02"; # master
-            hash = "sha256-BiU0OEN8kTbPbLr0f1ueHXFWwQN8djXlqqInFlV01rM=";
-          };
-        });
         settings = {
           adapters = [
             { __raw = "require('neotest-vstest')"; }
@@ -506,17 +481,7 @@ in
         adapters = {
           python.enable = true;
           go.enable = true;
-          ctest = {
-            enable = true;
-            package = pkgs.vimPlugins.neotest-ctest.overrideAttrs (old: {
-              src = pkgs.fetchFromGitHub {
-                owner = "orjangj";
-                repo = "neotest-ctest";
-                rev = "cb3abe936693376df8830dfb0c3706367759b142"; # main
-                hash = "sha256-rH1aC8ml3iugFkWdM9uyE9KcK8pQwq1O3Man/5esWKc=";
-              };
-            });
-          };
+          ctest.enable = true;
         };
       };
 

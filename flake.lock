@@ -58,6 +58,22 @@
         "type": "github"
       }
     },
+    "esp32": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1790327780,
+        "narHash": "sha256-vfThlDbcp4r3AExUJQNLnsp/L1JVKFz8XvLpKnLbRt0=",
+        "owner": "Aietes",
+        "repo": "esp32.nvim",
+        "rev": "faf978cf47290d624019b4bf5e54a4aa5f1abc67",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Aietes",
+        "repo": "esp32.nvim",
+        "type": "github"
+      }
+    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": "nixpkgs-lib"
@@ -94,6 +110,22 @@
       "original": {
         "owner": "hercules-ci",
         "repo": "flake-parts",
+        "type": "github"
+      }
+    },
+    "neotest-vstest": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1788463364,
+        "narHash": "sha256-/keFBE17+jjbyLor60CjxwYvcUHfyA/Bod1Lel9dRps=",
+        "owner": "nsidorenco",
+        "repo": "neotest-vstest",
+        "rev": "de30c7978937d07e6d29ab7807a00fad1c61120b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nsidorenco",
+        "repo": "neotest-vstest",
         "type": "github"
       }
     },
@@ -192,10 +224,30 @@
         "agent-mcp": "agent-mcp",
         "agentic-filesystem-mcp": "agentic-filesystem-mcp",
         "duckduckgo-mcp-server": "duckduckgo-mcp-server",
+        "esp32": "esp32",
         "flake-parts": "flake-parts",
+        "neotest-vstest": "neotest-vstest",
         "nixpkgs": "nixpkgs",
         "nixpkgs-mcp-server-git": "nixpkgs-mcp-server-git",
-        "nixvim": "nixvim"
+        "nixvim": "nixvim",
+        "roslyn-nvim": "roslyn-nvim"
+      }
+    },
+    "roslyn-nvim": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1786593059,
+        "narHash": "sha256-dSzC4A0jnetm5rNTy85bilUxcge+ERveSjOZ5p3gg54=",
+        "owner": "seblyng",
+        "repo": "roslyn.nvim",
+        "rev": "de9a98d61ed3fd01b5016eea5fe9e32f1a4c7cfb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "seblyng",
+        "repo": "roslyn.nvim",
+        "rev": "de9a98d61ed3fd01b5016eea5fe9e32f1a4c7cfb",
+        "type": "github"
       }
     },
     "rust-overlay": {
