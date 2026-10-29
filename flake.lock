@@ -8,11 +8,11 @@
         "nuget-packageslock2nix": "nuget-packageslock2nix"
       },
       "locked": {
-        "lastModified": 1793112273,
-        "narHash": "sha256-i2vyd78XqRumWjS7VOsQK6ReO7Cdr1tsUglSzUXoLuw=",
+        "lastModified": 1793219025,
+        "narHash": "sha256-yMeoBG5UyA29Yxj6bc5yB8GVwoUJDu3Qyvr+zgkDdoQ=",
         "owner": "KubaZ2",
         "repo": "agent-mcp",
-        "rev": "eb4d432679d2d26c758e40a66c7e79d033ff7f27",
+        "rev": "9b7b97fb08c1077118a9453ff6d01939d677f7bd",
         "type": "github"
       },
       "original": {
@@ -131,11 +131,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1792842277,
-        "narHash": "sha256-pGPnZGi8y9d76xNeracniXO3dsYVROEmMkMc8jD0Ihc=",
+        "lastModified": 1793166571,
+        "narHash": "sha256-3+DlA8JY6abKt8G9hoZgTiSNLxdkGTn2a5MeiNDXmIc=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "d3b13ad75cc492690728f9307e443dec9ef9a20e",
+        "rev": "fa45202b90a351983649116adb577827b2a9a679",
         "type": "github"
       },
       "original": {
@@ -157,22 +157,6 @@
       "original": {
         "owner": "nix-community",
         "repo": "nixpkgs.lib",
-        "type": "github"
-      }
-    },
-    "nixpkgs-mcp-server-git": {
-      "locked": {
-        "lastModified": 1793121537,
-        "narHash": "sha256-jlbvcG9Z/fxCF5N+gP7bR5Mw4OEE9OaXHfwKIDiSxtE=",
-        "owner": "drupol",
-        "repo": "nixpkgs",
-        "rev": "6e9f29c8e7fd15fa8dc2a32e0e5cf2b6b604dd11",
-        "type": "github"
-      },
-      "original": {
-        "owner": "drupol",
-        "ref": "push-lqvmsouzqqtu",
-        "repo": "nixpkgs",
         "type": "github"
       }
     },
@@ -228,7 +212,6 @@
         "flake-parts": "flake-parts",
         "neotest-vstest": "neotest-vstest",
         "nixpkgs": "nixpkgs",
-        "nixpkgs-mcp-server-git": "nixpkgs-mcp-server-git",
         "nixvim": "nixvim",
         "roslyn-nvim": "roslyn-nvim"
       }

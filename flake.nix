@@ -7,10 +7,7 @@
       url = "github:nix-community/nixvim";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    flake-parts = {
-      url = "github:hercules-ci/flake-parts";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    flake-parts.url = "github:hercules-ci/flake-parts";
     agent-mcp = {
       url = "github:KubaZ2/agent-mcp";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -23,8 +20,6 @@
       url = "github:nickclyde/duckduckgo-mcp-server";
       flake = false;
     };
-    # TODO: Remove once https://github.com/NixOS/nixpkgs/pull/578499 gets merged
-    nixpkgs-mcp-server-git.url = "github:drupol/nixpkgs/push-lqvmsouzqqtu";
     neotest-vstest = {
       url = "github:nsidorenco/neotest-vstest";
       flake = false;
@@ -63,7 +58,7 @@
             inherit pkgs;
             module = import ./config.nix;
             extraSpecialArgs = {
-              inherit (inputs) agent-mcp agentic-filesystem-mcp duckduckgo-mcp-server nixpkgs-mcp-server-git neotest-vstest esp32 roslyn-nvim;
+              inherit (inputs) agent-mcp agentic-filesystem-mcp duckduckgo-mcp-server neotest-vstest esp32 roslyn-nvim;
             };
           };
           nvim = nixvim'.makeNixvimWithModule nixvimModule;
