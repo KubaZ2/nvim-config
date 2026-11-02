@@ -1,4 +1,4 @@
-{ pkgs, lib, config, ... }:
+{ pkgs, lib, config, agent-mcp, agentic-filesystem-mcp, duckduckgo-mcp-server, ... }:
 {
   options = {
     models = lib.mkOption {
@@ -10,53 +10,9 @@
 
   config = lib.mkIf (config.models != null) (
     let
-      agent-mcp-dotnet-sdk = pkgs.dotnetCorePackages.sdk_11_0-bin;
+      agent-mcp-pkg = agent-mcp.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
-      agent-mcp-deps-to-exclude = builtins.foldl' (acc: item:
-          acc // {
-            ${item.pname} = (acc.${item.pname} or {}) // {
-              ${item.version} = {};
-            };
-          }
-        ) {} agent-mcp-dotnet-sdk.packages;
-
-      agent-mcp-deps = builtins.fromJSON (builtins.readFile ./agent-mcp/deps.json);
-
-      agent-mcp-deps-filtered = builtins.filter (dep: !(agent-mcp-deps-to-exclude ? ${dep.pname}.${dep.version})) agent-mcp-deps;
-
-      agent-mcp = pkgs.buildDotnetModule rec {
-        pname = "agent-mcp";
-        executables = [ "agent-mcp" ];
-        version = "0.0.0";
-        projectFile = "AgentMcp/AgentMcp.csproj";
-        dotnet-sdk = agent-mcp-dotnet-sdk;
-        nugetDeps = builtins.toFile "agent-mcp-deps-filtered.json" (builtins.toJSON agent-mcp-deps-filtered);
-        selfContainedBuild = true;
-        dotnetFlags = [
-          "-p:MinVerVersionOverride=${version}"
-        ];
-        buildInputs = [
-          pkgs.clang
-        ];
-        src = pkgs.fetchFromGitHub {
-          owner = "KubaZ2";
-          repo = "agent-mcp";
-          rev = "39ce0a5fcfba982fc75bebeeb2b5766be56286f8";
-          hash = "sha256-O3m3afvc3TuIyiDk5tMwZrvnk1jNuDROanbCG61njG8=";
-        };
-      };
-
-      filesystem-mcp = pkgs.rustPlatform.buildRustPackage {
-        pname = "agentic-filesystem-mcp";
-        version = "0.0.0";
-        src = pkgs.fetchFromGitHub {
-          owner = "KubaZ2";
-          repo = "agentic-filesystem-mcp";
-          rev = "5652e7ba8123f3370d48f2fa0dffebe214aa6915";
-          hash = "sha256-Q8wMudh6wUnAcPbw7UUjFayMFv4TtPrNFuWu2WZIumM=";
-        };
-        cargoHash = "sha256-kKmRU17l9HPImWIm2J1s2b5od5UKXWeqxIzYejgdI80=";
-      };
+      filesystem-mcp-pkg = agentic-filesystem-mcp.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
       duckduckgo-mcp-pkgs = pkgs.python3Packages;
 
@@ -64,19 +20,11 @@
         pname = "duckduckgo-mcp-server";
         version = "0.0.0";
         pyproject = true;
-        src = pkgs.fetchFromGitHub {
-          owner = "nickclyde";
-          repo = "duckduckgo-mcp-server";
-          rev = "66956001cffe9017cbd8d9a78cc0ed3bd22df81e";
-          hash = "sha256-q6l2ZbDpu4ZcZA7QeXN7mBhI66VfMzR08jMuDAAPpW8=";
-        };
-
+        src = duckduckgo-mcp-server;
         optional-dependencies = {
           browser = [ duckduckgo-mcp-pkgs.curl-cffi ];
         };
-
         build-system = [ duckduckgo-mcp-pkgs.hatchling ];
-
         dependencies = with duckduckgo-mcp-pkgs; [
           beautifulsoup4
           httpx
@@ -86,6 +34,8 @@
         ++ mcp.optional-dependencies.cli
         ++ optional-dependencies.browser;
       };
+
+      git-mcp-pkg = pkgs.mcp-server-git;
     in
     {
       keymaps = [
@@ -177,18 +127,18 @@
                         ToolNameFormat = "{1}";
                       };
                       "Mcp:filesystem" = {
-                        Command = "${filesystem-mcp}/bin/agentic-filesystem-mcp";
+                        Command = "${filesystem-mcp-pkg}/bin/agentic-filesystem-mcp";
                         "Args:0" = "--root";
                         # Args:1 is provided via CLI
                       };
                       "Mcp:git" = {
-                        Command = "${pkgs.mcp-server-git}/bin/mcp-server-git";
+                        Command = "${git-mcp-pkg}/bin/mcp-server-git";
                         "Args:0" = "--repository";
                         # Args:1 is provided via CLI
                         ToolNameFormat = "{1}";
                       };
                       "Mcp:subagents" = {
-                        Command = "${agent-mcp}/bin/agent-mcp";
+                        Command = "${agent-mcp-pkg}/bin/agent-mcp";
                         "Args:0" = "--config";
                         # Args:1 is provided via CLI
                         "Args:2" = "--Mcp:filesystem:Args:1";
@@ -273,12 +223,12 @@
                         ToolNameFormat = "{1}";
                       };
                       "Mcp:filesystem" = {
-                        Command = "${filesystem-mcp}/bin/agentic-filesystem-mcp";
+                        Command = "${filesystem-mcp-pkg}/bin/agentic-filesystem-mcp";
                         "Args:0" = "--root";
                         # Args:1 is provided via CLI
                       };
                       "Mcp:git" = {
-                        Command = "${pkgs.mcp-server-git}/bin/mcp-server-git";
+                        Command = "${git-mcp-pkg}/bin/mcp-server-git";
                         "Args:0" = "--repository";
                         # Args:1 is provided via CLI
                         ToolNameFormat = "{1}";
@@ -329,7 +279,7 @@
                   in
                     ''
                       {
-                        "${agent-mcp}/bin/agent-mcp",
+                        "${agent-mcp-pkg}/bin/agent-mcp",
                         "--config", "${master-ini}",
                         "--Mcp:filesystem:Args:1", vim.fn.expand('%:p:h'),
                         "--Mcp:git:Args:1", vim.fn.expand('%:p:h'),
