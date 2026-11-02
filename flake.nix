@@ -58,19 +58,21 @@
             inherit pkgs;
             module = import ./config.nix;
             extraSpecialArgs = {
-              inherit (inputs) agent-mcp agentic-filesystem-mcp duckduckgo-mcp-server neotest-vstest esp32 roslyn-nvim;
+              inherit (inputs)
+                agent-mcp
+                agentic-filesystem-mcp
+                duckduckgo-mcp-server
+                neotest-vstest
+                esp32
+                roslyn-nvim;
             };
           };
           nvim = nixvim'.makeNixvimWithModule nixvimModule;
         in
         {
-          checks = {
-            default = nixvimLib.check.mkTestDerivationFromNixvimModule nixvimModule;
-          };
+          checks.default = nixvimLib.check.mkTestDerivationFromNixvimModule nixvimModule;
 
-          packages = {
-            default = nvim;
-          };
+          packages.default = nvim;
         };
     };
 }
