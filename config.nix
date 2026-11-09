@@ -35,6 +35,8 @@ in
 
     colorscheme = "sonokai";
 
+    dependencies.jupytext.enable = false;
+
     extraPackages = [
       pkgs.fswatch
       pkgs.delve
@@ -263,6 +265,12 @@ in
         key = "<leader>nn";
         action = "<cmd>MoltenInit<CR>";
         options.desc = "Initialize Notebook";
+      }
+      {
+        mode = "n";
+        key = "<leader>nf";
+        action.__raw = "create_notebook";
+        options.desc = "Create New Notebook";
       }
       {
         mode = "n";
@@ -504,9 +512,7 @@ in
     extraConfigLuaPre = ''
       vim.g.netcoredbg_path = '${pkgs.netcoredbg}/bin/netcoredbg'
       vim.g.gdb_path = '${pkgs.gdb}/bin/gdb'
-      vim.g.python3_host_prog = vim.fn.exepath('python3')
-      vim.g.loaded_python3_provider = nil
-    '';
+    '' + builtins.readFile ./config-pre.lua;
     extraConfigLua = builtins.readFile ./config.lua;
   };
 }
