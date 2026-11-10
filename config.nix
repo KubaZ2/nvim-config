@@ -299,6 +299,8 @@ in
     ];
 
     plugins = {
+      jdtls.enable = true;
+
       image = lib.mkIf (config.image-backend != null) {
         enable = true;
         settings = {
