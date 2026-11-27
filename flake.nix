@@ -29,7 +29,7 @@
       flake = false;
     };
     roslyn-nvim = {
-      url = "github:seblyng/roslyn.nvim/de9a98d61ed3fd01b5016eea5fe9e32f1a4c7cfb";
+      url = "github:seblyng/roslyn.nvim";
       flake = false;
     };
   };
