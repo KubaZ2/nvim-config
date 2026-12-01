@@ -113,6 +113,23 @@
         "type": "github"
       }
     },
+    "kotlin-lsp-pr": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794584126,
+        "narHash": "sha256-0rcHUCZ9lwropaiNZZYFpVaKHsnQ2ZAoJOS51skoF2E=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "123abe46d3d2832ffeed3d20a501183a4bb0768e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "pull/587729/head",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "neotest-vstest": {
       "flake": false,
       "locked": {
@@ -210,6 +227,7 @@
         "duckduckgo-mcp-server": "duckduckgo-mcp-server",
         "esp32": "esp32",
         "flake-parts": "flake-parts",
+        "kotlin-lsp-pr": "kotlin-lsp-pr",
         "neotest-vstest": "neotest-vstest",
         "nixpkgs": "nixpkgs",
         "nixvim": "nixvim",

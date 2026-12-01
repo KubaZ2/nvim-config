@@ -412,6 +412,11 @@ in
           };
           asm_lsp.enable = true;
           gopls.enable = true;
+          kotlin_lsp = {
+            enable = true;
+            package = pkgs.kotlin-lsp;
+            cmd = [ "${pkgs.kotlin-lsp}/bin/kotlin-lsp" "--stdio" ];
+          };
         };
         keymaps.lspBuf = {
           "gd" = "definition";

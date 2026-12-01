@@ -32,6 +32,10 @@
       url = "github:seblyng/roslyn.nvim";
       flake = false;
     };
+    kotlin-lsp-pr = {
+      url = "github:NixOS/nixpkgs/pull/587729/head";
+      flake = false;
+    };
   };
 
   outputs =
@@ -50,6 +54,11 @@
           pkgs = import inputs.nixpkgs {
             inherit system;
             config.allowUnfree = true;
+            overlays = [
+              (final: prev: {
+                kotlin-lsp = final.callPackage "${inputs.kotlin-lsp-pr}/pkgs/by-name/ko/kotlin-lsp/package.nix" {};
+              })
+            ];
           };
 
           nixvimLib = nixvim.lib.${system};
