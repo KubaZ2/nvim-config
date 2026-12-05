@@ -417,6 +417,11 @@ in
             package = pkgs.kotlin-lsp;
             cmd = [ "${pkgs.kotlin-lsp}/bin/kotlin-lsp" "--stdio" ];
           };
+          tsc.enable = true;
+          eslint.enable = true;
+          tailwindcss.enable = true;
+          cssls.enable = true;
+          jsonls.enable = true;
         };
         keymaps.lspBuf = {
           "gd" = "definition";
