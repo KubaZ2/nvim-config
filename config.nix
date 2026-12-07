@@ -299,6 +299,8 @@ in
     ];
 
     plugins = {
+      csvview.enable = true;
+
       jdtls.enable = true;
 
       image = lib.mkIf (config.image-backend != null) {
