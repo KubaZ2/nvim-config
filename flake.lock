@@ -116,11 +116,11 @@
     "kotlin-lsp-pr": {
       "flake": false,
       "locked": {
-        "lastModified": 1794584126,
-        "narHash": "sha256-0rcHUCZ9lwropaiNZZYFpVaKHsnQ2ZAoJOS51skoF2E=",
+        "lastModified": 1796296935,
+        "narHash": "sha256-JyZ2ALSqy9S+wGKqiytsuAtVuF/WgvQoNZFEZYUEkkk=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "123abe46d3d2832ffeed3d20a501183a4bb0768e",
+        "rev": "481c73d1f31f9eaa4e1d6c78a9776992dc9f9988",
         "type": "github"
       },
       "original": {
