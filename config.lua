@@ -395,3 +395,19 @@ local gdb_configuration = {
 dap.configurations.cpp = gdb_configuration
 dap.configurations.c = gdb_configuration
 dap.configurations.asm = gdb_configuration
+
+if vim.env.SSH_TTY then
+  local osc52 = require('vim.ui.clipboard.osc52')
+
+  vim.g.clipboard = {
+    name = 'OSC 52',
+    copy = {
+      ['+'] = osc52.copy('+'),
+      ['*'] = osc52.copy('*'),
+    },
+    paste = {
+      ['+'] = osc52.paste('+'),
+      ['*'] = osc52.paste('*'),
+    },
+  }
+end
